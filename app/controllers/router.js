@@ -3,28 +3,21 @@
 const express = require('express');
 const router = express.Router();
 
-// Importar los routers específicos
+// Routers específicos
 const gameRouter = require('../routes/juego');
-const adminGameRouter = require('./../routes/admin_juego');
+const adminGameRouter = require('../routes/admin_juego');
+const adminRouter = require('../routes/admin');
 
-// Middleware de seguridad
-function validateAdmin(req, res, next) {
-    // Busca el header 'x-auth' en la petición
-    let authHeader = req.headers['x-auth'];
+// Middlewares de autenticación
+const { verifyToken, requireAdmin } = require('../middlewares/admin');
 
-    // Si no es exactamente 'admin', bloquea el acceso
-    if (authHeader !== 'admin') {
-        return res.status(403).send('Acceso denegado: se requieren privilegios de administrador.');
-    }
+// Rutas públicas de autenticación (inicio sesión / registrarse)
+router.use('/auth', adminRouter);
 
-    // Si es correcto, permite continuar a la siguiente función
-    next(); 
-}
-
-// Todo lo que empiece con /game se va a juego.js
+// Rutas públicas de juego (cualquiera puede ver el tablero)
 router.use('/game', gameRouter);
 
-// Todo lo que empiece con /admin/game pasa primero por validateAdmin, y si aprueba, va a admin_juego.js
-router.use('/admin/game', validateAdmin, adminGameRouter);
+// Rutas protegidas, primero validar el token, luego que sea admin
+router.use('/admin/game', verifyToken, requireAdmin, adminGameRouter);
 
 module.exports = router;
