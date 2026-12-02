@@ -15,7 +15,7 @@
     <a href="tablero.html">Tablero</a><a href="historial.html">Historial</a>
     <a href="perfil.html">Perfil</a><a href="admin.html">Administración</a>
   </div>
-  <div class="nav-actions">
+  <div class="nav-actions" id="nav-actions">
     <a class="btn btn-outline-light" href="#cuenta-ingresar" aria-haspopup="dialog">Ingresar</a>
     <a class="btn btn-gold" href="#cuenta-registro" aria-haspopup="dialog">Registrarse</a>
   </div>
@@ -28,13 +28,16 @@
         <div class="actions"><a class="btn btn-gold" href="tablero.html">¡Jugar ahora!</a> <a class="btn btn-outline-light" href="#como-jugar">¿Cómo jugar?</a></div>
       </div>
       <div class="col-lg-6 mt-5 mt-lg-0">
-        <div class="board-preview" aria-label="Vista previa del tablero">
-          <div>Historia</div><div>Ciencia</div><div>Geografía</div>
+        <div class="board-preview" aria-label="Vista previa del tablero" id="board-preview">
+          <div class="text-center w-100" style="grid-column: 1 / -1;">
+            <p class="muted">Cargando categorías...</p>
+          </div>
+          <!-- <div>Historia</div><div>Ciencia</div><div>Geografía</div>
           <span>100</span><span>100</span><span>100</span>
           <span>200</span><span>200</span><span>200</span>
           <span>300</span><span>300</span><span>300</span>
           <span>400</span><span>400</span><span>400</span>
-          <span>500</span><span>500</span><span>500</span>
+          <span>500</span><span>500</span><span>500</span> -->
         </div>
       </div>
     </div>
@@ -104,5 +107,6 @@
     </div>
   </section>
   <script src="js/ajax_handler.js"></script>
+  <script src="js/home_utils.js"></script>
 </body>
 </html>

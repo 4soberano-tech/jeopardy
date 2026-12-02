@@ -103,3 +103,32 @@ function logout() {
     localStorage.removeItem('user');
     window.location.href = 'home.html';
 }
+
+// Actualizar el menú según si el usuario está logueado
+function updateNavMenu() {
+    const user = JSON.parse(localStorage.getItem('user'));
+    const navActions = document.getElementById('nav-actions');
+    if (!navActions) return;
+
+    if (user) {
+        navActions.innerHTML = `
+            <span class="text-warning mr-3">Hola, ${user.nombre}</span>
+            <button class="btn btn-outline-light" onclick="logout()">Cerrar sesión</button>
+        `;
+    }
+}
+
+function logout() {
+    if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'home.html';
+    }
+}
+
+window.logout = logout;
+
+// Ejecutar al cargar cualquier página
+document.addEventListener('DOMContentLoaded', () => {
+    updateNavMenu();
+});

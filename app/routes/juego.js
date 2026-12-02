@@ -94,4 +94,22 @@ router.route('/question/:id/reveal')
         }
     });
 
+// POST /game/question/:id/answer
+router.route('/question/:id/answer')
+    .post(async (req, res) => {
+        const { id } = req.params;
+        const { answer } = req.body;
+
+        if (!answer || typeof answer !== 'string') {
+            return res.status(400).send("Bad request. Debes enviar una respuesta en texto.");
+        }
+
+        try {
+            const resultado = await dataHandler.checkAnswer(id, answer);
+            return res.status(200).json(resultado);
+        } catch (e) {
+            return res.status(400).send(e.message);
+        }
+    });
+
 module.exports = router;

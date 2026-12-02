@@ -126,8 +126,42 @@ async function markQuestionAsRevealed(questionId) {
     return await Question.findByIdAndUpdate(questionId, { isRevealed: true }, { returnDocument: 'after' });
 }
 
+// Función auxiliar para quitar acentos y pasar a minúsculas
+function normalizarTexto(texto) {
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "") // Quita acentos
+        .trim();
+}
+
+// Validar la respuesta de un usuario
+async function checkAnswer(questionId, userAnswer) {
+    const question = await Question.findById(questionId);
+    if (!question) {
+        throw new Error('Pregunta no encontrada');
+    }
+
+    // Buscar la respuesta correcta en la colección Respuesta
+    const respCorrecta = await Respuesta.findOne({ pregunta: question._id, correcta: true });
+    
+    if (!respCorrecta) {
+        throw new Error('La pregunta no tiene una respuesta correcta registrada');
+    }
+
+    const respuestaCorrecta = normalizarTexto(respCorrecta.texto);
+    const respuestaUsuario = normalizarTexto(userAnswer);
+
+    const esCorrecta = respuestaCorrecta === respuestaUsuario;
+
+    return {
+        correct: esCorrecta,
+        correctAnswer: respCorrecta.texto // Regresamos la original para mostrarla si falla
+    };
+}
+
 module.exports = {
     getCategories, getCategoryById, addCategory, updateCategory, deleteCategory,
     getBoard, getQuestionById, addQuestion, 
-    updateQuestion, deleteQuestion, markQuestionAsRevealed
+    updateQuestion, deleteQuestion, markQuestionAsRevealed, checkAnswer 
 };

@@ -72,7 +72,8 @@ function renderBoard() {
                 tileElement.textContent = puntos;
 
                 if (!yaRespondida) {
-                    tileElement.onclick = () => openQuestionModal(pregunta.id, categoria.nombre, pregunta.puntos, pregunta.texto, pregunta.respuesta);
+                    // CAMBIO: Ya no pasamos pregunta.respuesta como 5to parámetro
+                    tileElement.onclick = () => openQuestionModal(pregunta.id, categoria.nombre, pregunta.puntos, pregunta.texto);
                     tileElement.setAttribute('aria-label', `${categoria.nombre}, ${puntos} puntos`);
                 } else {
                     tileElement.setAttribute('disabled', 'true');
@@ -91,18 +92,22 @@ function renderBoard() {
 }
 
 // Abrir el Modal
-window.openQuestionModal = function(id, category, points, text, answer) {
+window.openQuestionModal = function(id, category, points, text) {
     currentQuestionId = id;
     currentPoints = points;
 
     document.getElementById('modalCategory').textContent = category.toUpperCase();
     document.getElementById('modalPoints').textContent = `${points} PUNTOS`;
     document.getElementById('modalQuestionText').textContent = text;
-    document.getElementById('modalCorrectAnswer').textContent = answer;
+    
+    // Limpiar input y errores anteriores
+    document.getElementById('userAnswerInput').value = '';
+    document.getElementById('inputError').style.display = 'none';
+    document.getElementById('userAnswerInput').focus(); // Pone el cursor ahí automáticamente
 
-    document.getElementById('phaseQuestion').style.display = 'block';
-    document.getElementById('phaseAnswer').style.display = 'none';
-
+    // Mostrar fase de input, ocultar resultado
+    document.getElementById('phaseInput').style.display = 'block';
+    document.getElementById('phaseResult').style.display = 'none';
     document.getElementById('questionModal').style.display = 'flex';
 };
 
@@ -112,57 +117,84 @@ window.closeQuestionModal = function() {
     currentQuestionId = null;
 };
 
-// Revelar la respuesta
-window.revealAnswer = function() {
-    document.getElementById('phaseQuestion').style.display = 'none';
-    document.getElementById('phaseAnswer').style.display = 'block';
-};
-
-// Manejar el resultado (con turnos)
-window.handleAnswer = async function(isCorrect) {
-    const token = localStorage.getItem('token');
-    const state = getGameState();
+// Enviar la respuesta al backend
+window.submitAnswer = async function() {
+    const userAnswer = document.getElementById('userAnswerInput').value.trim();
     
-    if (isCorrect && state) {
-        // Sumar puntos al jugador actual
-        updateScore(state.currentPlayerIndex, currentPoints);
+    if (!userAnswer) {
+        document.getElementById('inputError').style.display = 'block';
+        return;
     }
 
-    // Marcar como respondida
-    markQuestionAnswered(currentQuestionId);
+    const token = localStorage.getItem('token');
 
-    // Actualizar backend
     try {
-        await fetch(`http://localhost:3000/game/question/${currentQuestionId}/reveal`, {
-            method: 'PUT',
+        const response = await fetch(`http://localhost:3000/game/question/${currentQuestionId}/answer`, {
+            method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
-            }
+            },
+            body: JSON.stringify({ answer: userAnswer })
         });
+
+        if (!response.ok) throw new Error('Error al validar la respuesta');
+
+        const result = await response.json();
+        showResult(result.correct, result.correctAnswer);
+
     } catch (error) {
-        console.error("Error al actualizar el backend:", error);
+        console.error(error);
+        alert('Hubo un error de conexión.');
+    }
+};
+
+// Mostrar el resultado (Correcto o Incorrecto) - NUEVA FUNCIÓN
+function showResult(isCorrect, correctAnswer) {
+    const title = document.getElementById('resultTitle');
+    const message = document.getElementById('resultMessage');
+
+    if (isCorrect) {
+        title.textContent = '¡CORRECTO! 🎉';
+        title.style.color = '#4caf50';
+        message.textContent = `¡Muy bien! Ganaste ${currentPoints} puntos.`;
+        
+        const state = getGameState();
+        if (state) updateScore(state.currentPlayerIndex, currentPoints);
+    } else {
+        title.textContent = 'INCORRECTO ❌';
+        title.style.color = '#ff6b6b';
+        message.innerHTML = `La respuesta correcta era: <br><strong style="color: #f6e28e; font-size: 1.5rem;">${correctAnswer}</strong>`;
     }
 
-    // Cerrar modal
+    markQuestionAnswered(currentQuestionId);
+
+    document.getElementById('phaseInput').style.display = 'none';
+    document.getElementById('phaseResult').style.display = 'block';
+}
+
+// Cerrar modal y avanzar turno - NUEVA FUNCIÓN
+window.closeAndNextTurn = function() {
     closeQuestionModal();
-
-    // Cambiar al siguiente jugador
     nextTurn();
-
-    //Actualizar el texto 
     updateTurnUI();
-
-    // Actualizar contador de preguntas
     updateQuestionCounter();
-
-    // Recargar el tablero
     loadAndRenderBoard();
 };
 
 // Manejar el botón "Ver tablero"
 document.addEventListener('DOMContentLoaded', () => {
     loadCategoriesForLobby(); 
+
+    // NUEVO: Permitir enviar con la tecla Enter
+    const input = document.getElementById('userAnswerInput');
+    if (input) {
+        input.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                submitAnswer();
+            }
+        });
+    }
 
     const btnVerTablero = document.getElementById('btn-ver-tablero');
     const btnReiniciar = document.getElementById('btn-reiniciar');
@@ -312,4 +344,80 @@ async function loadCategoriesForLobby() {
         console.error('Error cargando categorías para el tablero:', error);
         container.innerHTML = '<p style="color: red;">Error al cargar las categorías.</p>';
     }
+}
+
+// Terminar partida guarda el resultado en el backend y muestra el podio
+window.finishGame = async function() {
+    const state = getGameState();
+    if (!state) {
+        alert('No hay una partida activa.');
+        return;
+    }
+
+    if (!confirm('¿Seguro que quieres terminar la partida? Se guardará en tu historial.')) {
+        return;
+    }
+
+    // Determinar el ganador (mayor puntaje)
+    let winner = state.players[0];
+    state.players.forEach(p => {
+        if (p.score > winner.score) winner = p;
+    });
+
+    const token = localStorage.getItem('token');
+
+    try {
+        await fetch('http://localhost:3000/history/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                gameName: state.gameName,
+                players: state.players,
+                winnerName: winner.name,
+                totalQuestions: state.totalQuestions,
+                answeredQuestions: state.answeredQuestions.length
+            })
+        });
+
+        // Mostrar el modal con el podio
+        showResultsModal(state, winner);
+
+    } catch (error) {
+        console.error('Error al guardar la partida:', error);
+        alert('Hubo un error al guardar la partida.');
+    }
+};
+
+// Mostrar el modal de resultados con el podio ordenado
+function showResultsModal(state, winner) {
+    document.getElementById('resultsGameName').textContent = state.gameName;
+
+    // Ordenar jugadores por puntaje (de mayor a menor)
+    const sorted = [...state.players].sort((a, b) => b.score - a.score);
+    const medals = ['🥇', '🥈', '🥉'];
+
+    const podium = document.getElementById('resultsPodium');
+    podium.innerHTML = '';
+
+    sorted.forEach((player, index) => {
+        const row = document.createElement('div');
+        row.className = 'surface mb-2';
+        row.style.textAlign = 'left';
+        row.style.padding = '0.75rem 1rem';
+
+        const medal = medals[index] || '';
+        const winnerTag = player.name === winner.name ? ' <span style="color:#4caf50;">(Ganador)</span>' : '';
+
+        row.innerHTML = `
+            <strong style="font-size:1.2rem;">${medal} ${player.name}</strong>
+            <span class="float-right text-warning">${player.score} pts</span>
+            ${winnerTag}
+        `;
+        podium.appendChild(row);
+    });
+
+    document.getElementById('resultsModal').style.display = 'flex';
 }

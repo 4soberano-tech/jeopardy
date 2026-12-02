@@ -15,19 +15,39 @@
     <a href="tablero.html">Tablero</a><a href="historial.html">Historial</a>
     <a href="perfil.html">Perfil</a><a href="admin.html">Administración</a>
   </div>
-  <div class="nav-actions">
+  <div class="nav-actions" id="nav-actions">
     <a class="btn btn-outline-light" href="#cuenta-ingresar" aria-haspopup="dialog">Ingresar</a>
     <a class="btn btn-gold" href="#cuenta-registro" aria-haspopup="dialog">Registrarse</a>
   </div>
 </nav></header>
   <main id="contenido" class="container screen">
-    <h1>Historial de partidas</h1><p class="muted">Estadísticas de ejemplo</p>
-    <div class="step-grid my-4"><div class="surface">Partidas · 2</div><div class="surface">Victorias · 1</div><div class="surface">Derrotas · 1</div></div>
-    <div class="table-responsive"><table class="table table-dark">
-  <thead><tr><th scope="col">Partida</th><th scope="col">Puntuación</th><th scope="col">Resultado</th><th scope="col">Preguntas respondidas</th><th scope="col">Dificultades</th></tr></thead>
-  <tbody><tr><td>Partida clásica</td><td>100 pts</td><td>Victoria</td><td>2</td><td>Inicial (1), Media (1)</td></tr>
-    <tr><td>Ronda de geografía</td><td>0 pts</td><td>Derrota</td><td>1</td><td>Difícil (1)</td></tr></tbody>
-</table></div>
+    <h1>Historial de partidas</h1>
+    <p class="muted" id="history-subtitle">Cargando estadísticas...</p>
+    
+    <div class="step-grid my-4">
+      <div class="surface" id="stat-total">Partidas · 0</div>
+      <div class="surface" id="stat-wins">Victorias · 0</div>
+      <div class="surface" id="stat-losses">Derrotas · 0</div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-dark">
+        <thead>
+          <tr>
+            <th scope="col">Partida</th>
+            <th scope="col">Puntuación</th>
+            <th scope="col">Resultado</th>
+            <th scope="col">Preguntas respondidas</th>
+            <th scope="col">Ganador</th>
+          </tr>
+        </thead>
+        <tbody id="history-table-body">
+          <tr>
+            <td colspan="5" class="text-center">Cargando partidas...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </main>
   <footer class="site-footer"><div class="container site-nav">
     <a class="brand" href="home.html">JEOPARDY<span>!</span></a>
@@ -43,7 +63,6 @@
         <a id="cuenta-registro" href="#cuenta-registro">Registrarse</a>
       </nav>
 
-      <!-- Modal login -->
       <div class="auth-fields auth-login" role="group" aria-labelledby="cuenta-ingresar">
         <div class="auth-field">
           <label for="login-usuario">Correo electrónico / usuario</label>
@@ -58,7 +77,6 @@
         <p class="auth-switch">¿No tienes cuenta? <a href="#cuenta-registro">Regístrate aquí</a></p>
       </div>
 
-      <!-- Modal registro -->
       <div class="auth-fields auth-register" role="group" aria-labelledby="cuenta-registro">
         <div class="auth-field">
           <label for="registro-correo">Correo electrónico</label>
@@ -78,5 +96,6 @@
     </div>
   </section>
   <script src="js/ajax_handler.js"></script>
+  <script src="js/historial_utils.js"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
     <a href="tablero.html">Tablero</a><a href="historial.html">Historial</a>
     <a href="perfil.html">Perfil</a><a href="admin.html">Administración</a>
   </div>
-  <div class="nav-actions">
+  <div class="nav-actions" id="nav-actions">
     <a class="btn btn-outline-light" href="#cuenta-ingresar" aria-haspopup="dialog">Ingresar</a>
     <a class="btn btn-gold" href="#cuenta-registro" aria-haspopup="dialog">Registrarse</a>
   </div>
@@ -26,6 +26,11 @@
       <div class="row">
         <div class="col-md-8"><div class="form-group"><label for="partida">Nombre de la partida</label><input class="form-control" id="partida" type="text" value="Partida clásica"></div></div>
         <div class="col-md-4 form-group"><label for="jugadores">Jugadores locales</label><select class="form-control" id="jugadores"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+
+        <div id="player-names-container" style="display: none; margin-top: 1rem;">
+          <h3 class="h5">Nombres de los jugadores</h3>
+          <div id="player-name-inputs"></div>
+        </div>
       </div>
       <fieldset class="mb-3"><legend class="h5">Categorías</legend>
         
@@ -67,7 +72,10 @@
         </table>
       </div>
       <div class="actions mb-3"><span class="surface">Jugador 1 · 0 pts</span><span class="surface">Jugador 2 · 0 pts</span><span class="surface">Jugador 3 · 0 pts</span><span class="surface">Jugador 4 · 0 pts</span><span class="surface">Jugador 5 · 0 pts</span></div>
-      <div class="actions"><a class="btn btn-gold" href="resultado.html">Ver resultados</a> <button class="btn btn-outline-light" id="btn-reiniciar" type="button">Reiniciar partida</button></div>
+      <div class="actions">
+        <button class="btn btn-gold" type="button" onclick="finishGame()">Terminar partida</button>
+        <button class="btn btn-outline-light" id="btn-reiniciar" type="button">Reiniciar partida</button>
+      </div>
     </section>
   </main>
   <footer class="site-footer"><div class="container site-nav">
@@ -123,31 +131,47 @@
   <script src="js/utils.js"></script>
   <script src="js/tablero_utils.js"></script>
 
-  <!-- MOodal de pregunta (Oculto por defecto) -->
+    <!-- Modal de pregunta -->
   <div id="questionModal" class="jeopardy-modal">
     <div class="jeopardy-modal-content">
       <span class="close-modal" onclick="closeQuestionModal()">&times;</span>
       
-      <!-- Mostrar la pregunta -->
-      <div id="phaseQuestion">
+      <!-- Primero: Escribir la respuesta -->
+      <div id="phaseInput">
         <h2 id="modalCategory" class="text-warning">CATEGORÍA</h2>
         <h3 id="modalPoints" class="text-warning">100 PUNTOS</h3>
         <hr style="border-color: var(--color-borde);">
-        <h1 id="modalQuestionText" class="my-4">¿Aquí irá la pregunta?</h1>
-        <button class="btn btn-gold btn-lg" onclick="revealAnswer()">Revelar Respuesta</button>
-      </div>
-
-      <!-- Mostrar la respuesta y evaluar -->
-      <div id="phaseAnswer" style="display: none;">
-        <h2 class="text-warning">La respuesta correcta era:</h2>
-        <h1 id="modalCorrectAnswer" class="my-4" style="color: #4caf50;">RESPUESTA</h1>
-        <p class="muted">¿El jugador acertó?</p>
-        <div class="d-flex justify-content-center gap-3">
-          <button class="btn btn-success btn-lg" onclick="handleAnswer(true)">¡Sí, acerté!</button>
-          <button class="btn btn-danger btn-lg" onclick="handleAnswer(false)">No, fallé</button>
+        <h1 id="modalQuestionText" class="my-4">¿Pregunta?</h1>
+        
+        <div class="form-group my-4">
+          <label for="userAnswerInput" class="h5 text-warning">Tu respuesta:</label>
+          <input type="text" class="form-control form-control-lg text-center" id="userAnswerInput" placeholder="Escribe tu respuesta aquí..." autocomplete="off">
         </div>
+        
+        <p id="inputError" style="color: #ff6b6b; display: none;">Por favor escribe una respuesta.</p>
+        <button class="btn btn-gold btn-lg" onclick="submitAnswer()">Enviar respuesta</button>
       </div>
 
+      <!-- Segundo: Ver el resultado -->
+      <div id="phaseResult" style="display: none;">
+        <h1 id="resultTitle" class="my-4">Resultado</h1>
+        <h2 id="resultMessage" class="mb-4">Mensaje</h2>
+        <button class="btn btn-gold btn-lg" onclick="closeAndNextTurn()">Continuar</button>
+      </div>
+
+    </div>
+  </div>
+
+    <!-- Modal de resultados -->
+  <div id="resultsModal" class="jeopardy-modal">
+    <div class="jeopardy-modal-content">
+      <h1 class="text-warning my-3">Resultados</h1>
+      <h3 id="resultsGameName" class="muted mb-4">Partida</h3>
+      <div id="resultsPodium" class="mb-4"></div>
+      <div class="actions">
+        <a class="btn btn-outline-light btn-lg" href="historial.html">Ver historial</a>
+        <button class="btn btn-gold btn-lg" type="button" onclick="resetGameSession()">Nueva partida</button>
+      </div>
     </div>
   </div>
 
