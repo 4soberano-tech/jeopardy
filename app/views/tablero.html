@@ -27,20 +27,33 @@
         <div class="col-md-8"><div class="form-group"><label for="partida">Nombre de la partida</label><input class="form-control" id="partida" type="text" value="Partida clásica"></div></div>
         <div class="col-md-4 form-group"><label for="jugadores">Jugadores locales</label><select class="form-control" id="jugadores"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
       </div>
-      <fieldset class="mb-3"><legend class="h5">Categorías</legend><div class="actions">
-        <label class="answer"><input type="checkbox" checked> Historia</label>
+      <fieldset class="mb-3"><legend class="h5">Categorías</legend>
+        
+        <div class="actions" id="categories-container">
+          <!-- Spinner de carga -->
+          <div id="categories-loading" class="text-center w-100 my-3">
+            <div class="spinner-border text-warning" role="status">
+              <span class="sr-only">Cargando categorías...</span>
+            </div>
+            <p class="mt-2 muted">Cargando categorías...</p>
+          </div>
+        <!-- <label class="answer"><input type="checkbox" checked> Historia</label>
         <label class="answer"><input type="checkbox" checked> Ciencia</label>
         <label class="answer"><input type="checkbox" checked> Geografía</label>
         <label class="answer"><input type="checkbox" checked> Cultura pop</label>
         <label class="answer"><input type="checkbox" checked> Literatura</label>
         <label class="answer"><input type="checkbox" checked> Deportes</label>
-        <label class="answer"><input type="checkbox" checked> Arte</label>
+        <label class="answer"><input type="checkbox" checked> Arte</label> -->
+        
       </div></fieldset>
-      <a class="btn btn-gold" href="#partida-tablero">Ver tablero</a>
+      <button class="btn btn-gold" id="btn-ver-tablero" type="button">Ver tablero</button>
     </section>
-    <section id="partida-tablero" aria-labelledby="tablero-titulo">
+    <section id="partida-tablero" aria-labelledby="tablero-titulo" style="display: none;">
       <h2 id="tablero-titulo">Partida clásica</h2>
-      <p class="muted">1 de 35 preguntas respondidas · Turno de Jugador 1</p>
+      <p class="muted">
+        <span id="question-counter">0 de 0 preguntas respondidas</span> · 
+        <span id="turn-text">Turno de Jugador 1</span>
+      </p>
       <div class="table-responsive" tabindex="0" aria-label="Tablero desplazable">
         <table class="table table-borderless table-dark board">
           <thead><tr><th scope="col">Historia</th><th scope="col">Ciencia</th><th scope="col">Geografía</th><th scope="col">Cultura pop</th><th scope="col">Literatura</th><th scope="col">Deportes</th><th scope="col">Arte</th></tr></thead>
@@ -54,7 +67,7 @@
         </table>
       </div>
       <div class="actions mb-3"><span class="surface">Jugador 1 · 0 pts</span><span class="surface">Jugador 2 · 0 pts</span><span class="surface">Jugador 3 · 0 pts</span><span class="surface">Jugador 4 · 0 pts</span><span class="surface">Jugador 5 · 0 pts</span></div>
-      <div class="actions"><a class="btn btn-gold" href="resultado.html">Ver resultados</a> <button class="btn btn-outline-light" type="button">Reiniciar partida</button></div>
+      <div class="actions"><a class="btn btn-gold" href="resultado.html">Ver resultados</a> <button class="btn btn-outline-light" id="btn-reiniciar" type="button">Reiniciar partida</button></div>
     </section>
   </main>
   <footer class="site-footer"><div class="container site-nav">
@@ -70,6 +83,8 @@
         <a id="cuenta-ingresar" href="#cuenta-ingresar">Ingresar</a>
         <a id="cuenta-registro" href="#cuenta-registro">Registrarse</a>
       </nav>
+
+      <!-- Modal login -->
       <div class="auth-fields auth-login" role="group" aria-labelledby="cuenta-ingresar">
         <div class="auth-field">
           <label for="login-usuario">Correo electrónico / usuario</label>
@@ -79,9 +94,12 @@
           <label for="login-clave">Contraseña</label>
           <input class="form-control" id="login-clave" type="password" autocomplete="current-password">
         </div>
-        <button class="btn auth-submit" type="button">Ingresar</button>
+        <p id="login-error" style="color: red; font-size: 0.9rem; display: none; text-align: center;"></p>
+        <button class="btn auth-submit" type="button" id="btn-login">Ingresar</button>
         <p class="auth-switch">¿No tienes cuenta? <a href="#cuenta-registro">Regístrate aquí</a></p>
       </div>
+
+      <!-- Modal registro -->
       <div class="auth-fields auth-register" role="group" aria-labelledby="cuenta-registro">
         <div class="auth-field">
           <label for="registro-correo">Correo electrónico</label>
@@ -95,9 +113,46 @@
           <label for="registro-confirmar">Confirmar contraseña</label>
           <input class="form-control" id="registro-confirmar" type="password" autocomplete="new-password">
         </div>
-        <button class="btn auth-submit" type="button">Registrarte</button>
+        <p id="register-error" style="color: red; font-size: 0.9rem; display: none; text-align: center;"></p>
+        <button class="btn auth-submit" type="button" id="btn-register">Registrarte</button>
       </div>
     </div>
   </section>
+
+  <script src="js/ajax_handler.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/tablero_utils.js"></script>
+
+  <!-- MOodal de pregunta (Oculto por defecto) -->
+  <div id="questionModal" class="jeopardy-modal">
+    <div class="jeopardy-modal-content">
+      <span class="close-modal" onclick="closeQuestionModal()">&times;</span>
+      
+      <!-- Mostrar la pregunta -->
+      <div id="phaseQuestion">
+        <h2 id="modalCategory" class="text-warning">CATEGORÍA</h2>
+        <h3 id="modalPoints" class="text-warning">100 PUNTOS</h3>
+        <hr style="border-color: var(--color-borde);">
+        <h1 id="modalQuestionText" class="my-4">¿Aquí irá la pregunta?</h1>
+        <button class="btn btn-gold btn-lg" onclick="revealAnswer()">Revelar Respuesta</button>
+      </div>
+
+      <!-- Mostrar la respuesta y evaluar -->
+      <div id="phaseAnswer" style="display: none;">
+        <h2 class="text-warning">La respuesta correcta era:</h2>
+        <h1 id="modalCorrectAnswer" class="my-4" style="color: #4caf50;">RESPUESTA</h1>
+        <p class="muted">¿El jugador acertó?</p>
+        <div class="d-flex justify-content-center gap-3">
+          <button class="btn btn-success btn-lg" onclick="handleAnswer(true)">¡Sí, acerté!</button>
+          <button class="btn btn-danger btn-lg" onclick="handleAnswer(false)">No, fallé</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
+
 </body>
 </html>

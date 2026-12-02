@@ -1,0 +1,105 @@
+"use strict";
+
+// Función para manejar el login
+document.addEventListener('DOMContentLoaded', () => {
+    const btnLogin = document.getElementById('btn-login');
+    if (btnLogin) {
+        btnLogin.addEventListener('click', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-usuario').value;
+            const password = document.getElementById('login-clave').value;
+            const errorP = document.getElementById('login-error');
+
+            try {
+                const response = await fetch('http://localhost:3000/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (!response.ok) {
+                    const errorMsg = await response.text();
+                    throw new Error(errorMsg);
+                }
+
+                const data = await response.json();
+                
+                // Guardar el token y el usuario
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+
+                // Limpiar el hash de la URL para que el modal CSS se cierre solo
+                window.location.hash = ''; 
+                
+                // Actualizar la interfaz y redirigir al tablero
+                updateUIForLoggedUser();
+                window.location.href = 'tablero.html';
+
+            } catch (error) {
+                errorP.textContent = error.message;
+                errorP.style.display = 'block';
+            }
+        });
+    }
+
+    // Función para manejar el registro
+    const btnRegister = document.getElementById('btn-register');
+    if (btnRegister) {
+        btnRegister.addEventListener('click', async (e) => {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('registro-correo').value.split('@')[0]; // usa la parte antes del @ como nombre si no hay campo nombre
+            const email = document.getElementById('registro-correo').value;
+            const password = document.getElementById('registro-clave').value;
+            const confirmPassword = document.getElementById('registro-confirmar').value;
+            const errorP = document.getElementById('register-error');
+
+            if (password !== confirmPassword) {
+                errorP.textContent = "Las contraseñas no coinciden.";
+                errorP.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, email, password })
+                });
+
+                if (!response.ok) {
+                    const errorMsg = await response.text();
+                    throw new Error(errorMsg);
+                }
+
+                alert('¡Registro exitoso! Ahora inicia sesión.');
+                window.location.hash = '#cuenta-ingresar'; // Cambiar al tab de login
+
+            } catch (error) {
+                errorP.textContent = error.message;
+                errorP.style.display = 'block';
+            }
+        });
+    }
+
+    // Verificar si el usuario ya está logueado al cargar la página
+    updateUIForLoggedUser();
+});
+
+// Función para cambiar el menú de navegación si el usuario está logueado
+function updateUIForLoggedUser() {
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user'));
+
+    if (token && user) {
+        console.log("Usuario logueado:", user.nombre);
+    }
+}
+
+// Función para Cerrar Sesión
+function logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.location.href = 'home.html';
+}

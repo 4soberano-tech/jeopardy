@@ -68,6 +68,8 @@
         <a id="cuenta-ingresar" href="#cuenta-ingresar">Ingresar</a>
         <a id="cuenta-registro" href="#cuenta-registro">Registrarse</a>
       </nav>
+
+      <!-- Modal login -->
       <div class="auth-fields auth-login" role="group" aria-labelledby="cuenta-ingresar">
         <div class="auth-field">
           <label for="login-usuario">Correo electrónico / usuario</label>
@@ -77,9 +79,12 @@
           <label for="login-clave">Contraseña</label>
           <input class="form-control" id="login-clave" type="password" autocomplete="current-password">
         </div>
-        <button class="btn auth-submit" type="button">Ingresar</button>
+        <p id="login-error" style="color: red; font-size: 0.9rem; display: none; text-align: center;"></p>
+        <button class="btn auth-submit" type="button" id="btn-login">Ingresar</button>
         <p class="auth-switch">¿No tienes cuenta? <a href="#cuenta-registro">Regístrate aquí</a></p>
       </div>
+
+      <!-- Modal registro -->
       <div class="auth-fields auth-register" role="group" aria-labelledby="cuenta-registro">
         <div class="auth-field">
           <label for="registro-correo">Correo electrónico</label>
@@ -93,9 +98,11 @@
           <label for="registro-confirmar">Confirmar contraseña</label>
           <input class="form-control" id="registro-confirmar" type="password" autocomplete="new-password">
         </div>
-        <button class="btn auth-submit" type="button">Registrarte</button>
+        <p id="register-error" style="color: red; font-size: 0.9rem; display: none; text-align: center;"></p>
+        <button class="btn auth-submit" type="button" id="btn-register">Registrarte</button>
       </div>
     </div>
   </section>
+  <script src="js/ajax_handler.js"></script>
 </body>
 </html>

@@ -148,3 +148,66 @@ body:has(.auth-tabs a:target) > :not(.auth-overlay) { interactivity: inert; }
 .auth-switch a { color: inherit; text-decoration: underline; }
 .table-dark { background: var(--color-secundario); }
 .profile-avatar { width: 5rem; height: 5rem; object-fit: cover; display: inline-grid; place-items: center; border-radius: 50%; background: var(--color-tablero); font-size: 2rem; }
+
+/* Estilos para el Modal de Pregunta */
+.jeopardy-modal {
+  display: none; /* Oculto por defecto */
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(1, 7, 54, 0.95); /* Fondo oscuro semitransparente */
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.jeopardy-modal-content {
+  background-color: var(--color-tablero);
+  border: 4px solid var(--color-amarillo);
+  border-radius: 1rem;
+  padding: 2rem;
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+  color: var(--color-texto);
+  position: relative;
+  box-shadow: 0 0 50px rgba(246, 226, 142, 0.3);
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  color: var(--color-amarillo);
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-modal:hover {
+  color: #fff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#phaseAnswer .d-flex > .btn {
+  margin: 0 0.75rem;
+}
+
+@media (max-width: 576px) {
+  #phaseAnswer .d-flex {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  #phaseAnswer .d-flex > .btn {
+    margin: 0;
+    width: 100%;
+  }
+}
