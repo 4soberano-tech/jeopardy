@@ -378,7 +378,8 @@ window.finishGame = async function() {
                 players: state.players,
                 winnerName: winner.name,
                 totalQuestions: state.totalQuestions,
-                answeredQuestions: state.answeredQuestions.length
+                answeredQuestions: state.answeredQuestions.length,
+                history: state.history
             })
         });
 

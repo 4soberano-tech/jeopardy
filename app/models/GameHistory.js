@@ -28,7 +28,17 @@ const gameHistorySchema = new mongoose.Schema({
     answeredQuestions: {
         type: Number,
         min: [0, 'No puede ser negativo']
-    }
+    },
+    history: [{
+        questionText: String,
+        category: String,
+        difficulty: String,
+        points: Number,
+        playerName: String,
+        userAnswer: String,
+        correct: Boolean,
+        correctAnswer: String
+    }]
 }, { timestamps: true });
 
 module.exports = mongoose.model('GameHistory', gameHistorySchema);
