@@ -160,8 +160,76 @@ async function checkAnswer(questionId, userAnswer) {
     };
 }
 
+// Crear categoría
+async function createCategory(nombre) {
+    const Category = require('../models/Category');
+    const existing = await Category.findOne({ nombre });
+    if (existing) {
+        const error = new Error('Ya existe una categoría con ese nombre.');
+        error.status = 400;
+        throw error;
+    }
+    return await Category.create({ nombre });
+}
+
+// Eliminar categoría
+async function deleteCategory(id) {
+    const Category = require('../models/Category');
+    const Question = require('../models/Question');
+    
+    // Eliminar preguntas de esa categoría
+    await Question.deleteMany({ categoria: id });
+    await Category.findByIdAndDelete(id);
+}
+
+// Crear pregunta y respuestas
+async function createQuestion({ categoria, texto, puntos, dificultad, respuestas }) {
+    const Question = require('../models/Question');
+    const Category = require('../models/Category');
+    const Respuesta = require('../models/Respuesta');
+
+    const cat = await Category.findOne({ nombre: categoria });
+    if (!cat) {
+        const error = new Error('Categoría no encontrada.');
+        error.status = 404;
+        throw error;
+    }
+    
+    // Crear la pregunta
+    const nuevaPregunta = await Question.create({
+        categoria: cat._id,
+        texto,
+        puntos,
+        dificultad
+    });
+
+    // 2. Crear las respuestas vinculadas a la pregunta
+    if (respuestas && respuestas.length > 0) {
+        const respuestasDocs = respuestas.map(r => ({
+            pregunta: nuevaPregunta._id,
+            texto: r.texto,
+            correcta: r.correcta
+        }));
+        await Respuesta.insertMany(respuestasDocs);
+    }
+
+    return nuevaPregunta;
+}
+
+// Eliminar pregunta y sus respuestas
+async function deleteQuestion(id) {
+    const Question = require('../models/Question');
+    const Respuesta = require('../models/Respuesta');
+
+    // Borrar todas las respuestas asociadas a esta pregunta
+    await Respuesta.deleteMany({ pregunta: id });
+    
+    // Borrar la pregunta
+    await Question.findByIdAndDelete(id);
+}
+
 module.exports = {
     getCategories, getCategoryById, addCategory, updateCategory, deleteCategory,
     getBoard, getQuestionById, addQuestion, 
-    updateQuestion, deleteQuestion, markQuestionAsRevealed, checkAnswer 
+    updateQuestion, deleteQuestion, markQuestionAsRevealed, checkAnswer, createCategory, deleteCategory, createQuestion, deleteQuestion 
 };

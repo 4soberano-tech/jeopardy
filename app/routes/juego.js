@@ -121,6 +121,66 @@ router.route('/question/:id/answer')
         }
     });
 
+// POST /game/category - Crear categoría
+router.route('/category')
+    .post(async (req, res) => {
+        const { nombre } = req.body;
+        
+        if (!nombre) {
+            return res.status(400).send("Bad request. Falta el campo 'nombre'.");
+        }
+
+        try {
+            const categoria = await dataHandler.createCategory(nombre);
+            return res.status(201).json(categoria);
+        } catch (e) {
+            return res.status(e.status || 400).send(e.message);
+        }
+    });
+
+// DELETE /game/category/:id - Eliminar categoría
+router.route('/category/:id')
+    .delete(async (req, res) => {
+        const { id } = req.params;
+
+        try {
+            await dataHandler.deleteCategory(id);
+            return res.status(200).send("Categoría eliminada.");
+        } catch (e) {
+            return res.status(e.status || 400).send(e.message);
+        }
+    });
+
+// POST /game/question - Crear pregunta
+router.route('/question')
+    .post(async (req, res) => {
+        const { categoria, texto, respuesta, puntos, dificultad } = req.body;
+
+        if (!categoria || !texto || !respuesta || !puntos) {
+            return res.status(400).send("Bad request. Faltan campos obligatorios.");
+        }
+
+        try {
+            const pregunta = await dataHandler.createQuestion({ categoria, texto, respuesta, puntos, dificultad });
+            return res.status(201).json(pregunta);
+        } catch (e) {
+            return res.status(e.status || 400).send(e.message);
+        }
+    });
+
+// DELETE /game/question/:id - Eliminar pregunta
+router.route('/question/:id')
+    .delete(async (req, res) => {
+        const { id } = req.params;
+
+        try {
+            await dataHandler.deleteQuestion(id);
+            return res.status(200).send("Pregunta eliminada.");
+        } catch (e) {
+            return res.status(e.status || 400).send(e.message);
+        }
+    });
+
 // Función auxiliar para obtener la respuesta correcta
 async function getCorrectAnswer(questionId) {
     const question = await require('../models/Question').findById(questionId);

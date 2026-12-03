@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración | Jeopardy!</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido" class="sr-only sr-only-focusable">Saltar al contenido</a>
+  <header class="site-header"><nav class="container site-nav" aria-label="Navegación principal">
+  <a class="brand" href="home.html">JEOPARDY<span>!</span></a>
+  <div class="nav-links">
+    <a href="tablero.html">Tablero</a><a href="historial.html">Historial</a>
+    <a href="perfil.html">Perfil</a><a href="admin.html">Administración</a>
+  </div>
+  <div class="nav-actions" id="nav-actions">
+    <a class="btn btn-outline-light" href="#cuenta-ingresar" aria-haspopup="dialog">Ingresar</a>
+    <a class="btn btn-gold" href="#cuenta-registro" aria-haspopup="dialog">Registrarse</a>
+  </div>
+</nav></header>
+  <main id="contenido" class="container screen">
+    <h1>Panel de Administración</h1>
+    <p class="muted">Gestiona categorías, preguntas y usuarios del juego.</p>
+
+    <!-- navegación -->
+    <ul class="nav nav-tabs my-4" id="adminTabs">
+      <li class="nav-item">
+        <a class="nav-link active" href="#categorias" data-tab="categorias">Categorías</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#preguntas" data-tab="preguntas">Preguntas</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#usuarios" data-tab="usuarios">Usuarios</a>
+      </li>
+    </ul>
+
+    <!-- Sección Categorías -->
+    <section id="tab-categorias" class="admin-section">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Categorías</h2>
+        <button class="btn btn-gold" id="btn-nueva-categoria">+ Nueva Categoría</button>
+      </div>
+      <div id="categorias-list" class="row"></div>
+    </section>
+
+    <!-- Sección Preguntas -->
+    <section id="tab-preguntas" class="admin-section" style="display: none;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Preguntas</h2>
+        <div>
+          <select id="filtro-categoria" class="form-control d-inline-block" style="width: auto;">
+            <option value="">Todas las categorías</option>
+          </select>
+          <button class="btn btn-gold ml-2" id="btn-nueva-pregunta">+ Nueva Pregunta</button>
+        </div>
+      </div>
+      <div id="preguntas-list"></div>
+    </section>
+
+    <!-- Sección Usuarios -->
+    <section id="tab-usuarios" class="admin-section" style="display: none;">
+      <h2>Usuarios Registrados</h2>
+      <div id="usuarios-list"></div>
+    </section>
+  </main>
+
+  <!-- Modal Nueva Categoría -->
+  <div class="jeopardy-modal" id="modal-categoria">
+    <div class="jeopardy-modal-content" style="max-width: 500px;">
+      <span class="close-modal" onclick="closeModal('modal-categoria')">&times;</span>
+      <h2 id="modal-categoria-title">Nueva Categoría</h2>
+      <div class="form-group">
+        <label for="categoria-nombre">Nombre de la categoría</label>
+        <input type="text" class="form-control" id="categoria-nombre" placeholder="Ej. Historia">
+      </div>
+      <button class="btn btn-gold btn-lg" id="btn-guardar-categoria">Guardar</button>
+    </div>
+  </div>
+
+  <!-- Modal Nueva Pregunta -->
+  <div class="jeopardy-modal" id="modal-pregunta">
+    <div class="jeopardy-modal-content" style="max-width: 700px;">
+      <span class="close-modal" onclick="closeModal('modal-pregunta')">&times;</span>
+      <h2 id="modal-pregunta-title">Nueva Pregunta</h2>
+      <div class="form-group">
+        <label for="pregunta-categoria">Categoría</label>
+        <select class="form-control" id="pregunta-categoria"></select>
+      </div>
+      <div class="form-group">
+        <label for="pregunta-texto">Texto de la pregunta</label>
+        <textarea class="form-control" id="pregunta-texto" rows="3" placeholder="¿Cuál es la capital de Francia?"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="d-block">Respuestas</label>
+        <p class="muted" style="font-size: 0.85rem;">Agrega las respuestas válidas y marca con un check la correcta.</p>
+        <div id="lista-respuestas" class="mb-2"></div>
+        <button type="button" class="btn btn-sm btn-outline-light" id="btn-agregar-respuesta">+ Agregar respuesta</button>
+    </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="pregunta-puntos">Puntos</label>
+            <select class="form-control" id="pregunta-puntos">
+              <option value="100">100</option>
+              <option value="200">200</option>
+              <option value="300">300</option>
+              <option value="400">400</option>
+              <option value="500">500</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label for="pregunta-dificultad">Dificultad</label>
+                <select class="form-control" id="pregunta-dificultad">
+                <option value="facil">Fácil (100 pts)</option>
+                <option value="media">Media (200 pts)</option>
+                <option value="dificil">Difícil (300 pts)</option>
+                <option value="experta">Experta (400-500 pts)</option>
+                </select>
+            </div>
+        </div>
+      </div>
+      <button class="btn btn-gold btn-lg" id="btn-guardar-pregunta">Guardar</button>
+    </div>
+  </div>
+
+  <footer class="site-footer"><div class="container site-nav">
+    <a class="brand" href="home.html">JEOPARDY<span>!</span></a>
+    <a href="home.html#como-jugar">Cómo jugar</a>
+  </div></footer>
+
+  <section class="auth-overlay" role="dialog" aria-labelledby="auth-titulo">
+    <a class="auth-shade" href="#contenido" tabindex="-1" aria-hidden="true"></a>
+    <div class="auth-panel">
+      <h2 class="sr-only" id="auth-titulo">Acceso a tu cuenta</h2>
+      <a class="auth-close" href="#contenido" aria-label="Cerrar ventana">×</a>
+      <nav class="auth-tabs" aria-label="Acceso a tu cuenta">
+        <a id="cuenta-ingresar" href="#cuenta-ingresar">Ingresar</a>
+        <a id="cuenta-registro" href="#cuenta-registro">Registrarse</a>
+      </nav>
+      <div class="auth-fields auth-login" role="group" aria-labelledby="cuenta-ingresar">
+        <div class="auth-field">
+          <label for="login-usuario">Correo electrónico / usuario</label>
+          <input class="form-control" id="login-usuario" type="text" autocomplete="username">
+        </div>
+        <div class="auth-field">
+          <label for="login-clave">Contraseña</label>
+          <input class="form-control" id="login-clave" type="password" autocomplete="current-password">
+        </div>
+        <p id="login-error" style="color: red; font-size: 0.9rem; display: none; text-align: center;"></p>
+        <button class="btn auth-submit" type="button" id="btn-login">Ingresar</button>
+        <p class="auth-switch">¿No tienes cuenta? <a href="#cuenta-registro">Regístrate aquí</a></p>
+      </div>
+      <div class="auth-fields auth-register" role="group" aria-labelledby="cuenta-registro">
+        <div class="auth-field">
+          <label for="registro-nombre">Nombre</label>
+          <input class="form-control" id="registro-nombre" type="text" autocomplete="given-name" placeholder="Ej. Natalia">
+        </div>
+        <div class="auth-field">
+          <label for="registro-apellido">Apellido</label>
+          <input class="form-control" id="registro-apellido" type="text" autocomplete="family-name" placeholder="Ej. López">
+        </div>
+        <div class="auth-field">
+          <label for="registro-correo">Correo electrónico</label>
+          <input class="form-control" id="registro-correo" type="email" autocomplete="email">
+        </div>
+        <div class="auth-field">
+          <label for="registro-clave">Contraseña</label>
+          <input class="form-control" id="registro-clave" type="password" autocomplete="new-password">
+        </div>
+        <div class="auth-field">
+          <label for="registro-confirmar">Confirmar contraseña</label>
+          <input class="form-control" id="registro-confirmar" type="password" autocomplete="new-password">
+        </div>
+        <p id="register-error" style="color: red; font-size: 0.9rem; display: none; text-align: center;"></p>
+        <button class="btn auth-submit" type="button" id="btn-register">Registrarte</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/ajax_handler.js"></script>
+  <script src="js/admin_utils.js"></script>
+</body>
+</html>

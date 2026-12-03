@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil | Jeopardy!</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido" class="sr-only sr-only-focusable">Saltar al contenido</a>
+  <header class="site-header"><nav class="container site-nav" aria-label="Navegación principal">
+  <a class="brand" href="home.html">JEOPARDY<span>!</span></a>
+  <div class="nav-links">
+    <a href="tablero.html">Tablero</a><a href="historial.html">Historial</a>
+    <a href="perfil.html">Perfil</a><a href="admin.html">Administración</a>
+  </div>
+  <div class="nav-actions" id="nav-actions">
+    <a class="btn btn-outline-light" href="#cuenta-ingresar" aria-haspopup="dialog">Ingresar</a>
+    <a class="btn btn-gold" href="#cuenta-registro" aria-haspopup="dialog">Registrarse</a>
+  </div>
+</nav></header>
+  <main id="contenido" class="container screen">
+    <h1>Mi Perfil</h1>
+    <p class="muted" id="profile-loading">Cargando información...</p>
+    
+    <div id="profile-content" style="display: none;">
+      <div class="profile-card surface my-4">
+        <div class="profile-header">
+          <div class="profile-avatar" id="profile-avatar">?</div>
+          <div class="profile-info">
+            <h2 id="profile-name">Nombre del Usuario</h2>
+            <p class="muted" id="profile-email">correo@ejemplo.com</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-actions my-4">
+        <a href="historial.html" class="btn btn-gold btn-lg">
+          Ver mi historial
+        </a>
+        <a href="home.html" class="btn btn-outline-light btn-lg">
+          Volver al inicio
+        </a>
+        <button class="btn btn-outline-danger btn-lg" id="btn-logout" type="button" onclick="logout()">
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+
+    <div id="profile-not-logged" style="display: none;">
+      <div class="surface text-center my-4" style="padding: 3rem;">
+        <h2>Debes iniciar sesión</h2>
+        <p class="muted">Para ver tu perfil y tu historial necesitas tener una cuenta activa.</p>
+        <a href="#cuenta-ingresar" class="btn btn-gold btn-lg mt-3">Iniciar sesión</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container site-nav">
+    <a class="brand" href="home.html">JEOPARDY<span>!</span></a>
+    <a href="home.html#como-jugar">Cómo jugar</a>
+  </div></footer>
+  <section class="auth-overlay" role="dialog" aria-labelledby="auth-titulo">
+    <a class="auth-shade" href="#contenido" tabindex="-1" aria-hidden="true"></a>
+    <div class="auth-panel">
+      <h2 class="sr-only" id="auth-titulo">Acceso a tu cuenta</h2>
+      <a class="auth-close" href="#contenido" aria-label="Cerrar ventana">×</a>
+      <nav class="auth-tabs" aria-label="Acceso a tu cuenta">
+        <a id="cuenta-ingresar" href="#cuenta-ingresar">Ingresar</a>
+        <a id="cuenta-registro" href="#cuenta-registro">Registrarse</a>
+      </nav>
+
+      <div class="auth-fields auth-login" role="group" aria-labelledby="cuenta-ingresar">
+        <div class="auth-field">
+          <label for="login-usuario">Correo electrónico / usuario</label>
+          <input class="form-control" id="login-usuario" type="text" autocomplete="username">
+        </div>
+        <div class="auth-field">
+          <label for="login-clave">Contraseña</label>
+          <input class="form-control" id="login-clave" type="password" autocomplete="current-password">
+        </div>
+        <p id="login-error" style="color: red; font-size: 0.9rem; display: none; text-align: center;"></p>
+        <button class="btn auth-submit" type="button" id="btn-login">Ingresar</button>
+        <p class="auth-switch">¿No tienes cuenta? <a href="#cuenta-registro">Regístrate aquí</a></p>
+      </div>
+
+      <div class="auth-fields auth-register" role="group" aria-labelledby="cuenta-registro">
+        <div class="auth-field">
+          <label for="registro-nombre">Nombre</label>
+          <input class="form-control" id="registro-nombre" type="text" autocomplete="given-name" placeholder="Ej. Natalia">
+        </div>
+        <div class="auth-field">
+          <label for="registro-apellido">Apellido</label>
+          <input class="form-control" id="registro-apellido" type="text" autocomplete="family-name" placeholder="Ej. López">
+        </div>
+        <div class="auth-field">
+          <label for="registro-correo">Correo electrónico</label>
+          <input class="form-control" id="registro-correo" type="email" autocomplete="email">
+        </div>
+        <div class="auth-field">
+          <label for="registro-clave">Contraseña</label>
+          <input class="form-control" id="registro-clave" type="password" autocomplete="new-password">
+        </div>
+        <div class="auth-field">
+          <label for="registro-confirmar">Confirmar contraseña</label>
+          <input class="form-control" id="registro-confirmar" type="password" autocomplete="new-password">
+        </div>
+        <p id="register-error" style="color: red; font-size: 0.9rem; display: none; text-align: center;"></p>
+        <button class="btn auth-submit" type="button" id="btn-register">Registrarte</button>
+      </div>
+    </div>
+  </section>
+  <script src="js/ajax_handler.js"></script>
+  <script src="js/perfil_utils.js"></script>
+</body>
+</html>

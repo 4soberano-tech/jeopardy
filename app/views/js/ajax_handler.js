@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnRegister.addEventListener('click', async (e) => {
             e.preventDefault();
             
-            const nombre = document.getElementById('registro-correo').value.split('@')[0]; // usa la parte antes del @ como nombre si no hay campo nombre
+            const nombre = document.getElementById('registro-nombre').value.trim();
             const apellido = document.getElementById('registro-apellido').value.trim();
             const email = document.getElementById('registro-correo').value;
             const password = document.getElementById('registro-clave').value;
@@ -144,4 +144,52 @@ window.logout = logout;
 // Ejecutar al cargar cualquier página
 document.addEventListener('DOMContentLoaded', () => {
     updateNavMenu();
+});
+
+// Limpiar los campos cuando se cierre el modal o cuando cambie de pestaña (modal de autenticación)
+window.addEventListener('hashchange', () => {
+    const hash = window.location.hash;
+    
+    // Referencias a todos los campos
+    const loginUsuario = document.getElementById('login-usuario');
+    const loginContraseña = document.getElementById('login-clave');
+    const loginError = document.getElementById('login-error');
+    
+    const registroNombre = document.getElementById('registro-nombre');
+    const registroApellido = document.getElementById('registro-apellido');
+    const registroCorreo = document.getElementById('registro-correo');
+    const registroContraseña = document.getElementById('registro-clave');
+    const registroConfirmar = document.getElementById('registro-confirmar');
+    const registerError = document.getElementById('register-error');
+    
+    // Si se cambió a login - debemos limpiar campos de registro
+    if (hash === '#cuenta-ingresar') {
+        if (registroNombre) registroNombre.value = '';
+        if (registroApellido) registroApellido.value = '';
+        if (registroCorreo) registroCorreo.value = '';
+        if (registroContraseña) registroContraseña.value = '';
+        if (registroConfirmar) registroConfirmar.value = '';
+        if (registerError) registerError.style.display = 'none';
+    }
+    
+    // Si se cambió a registro - debemos limpiar campos de login
+    else if (hash === '#cuenta-registro') {
+        if (loginUsuario) loginUsuario.value = '';
+        if (loginContraseña) loginContraseña.value = '';
+        if (loginError) loginError.style.display = 'none';
+    }
+    
+    // Si se cerró el modal - debemos limpiar todo
+    else {
+        if (loginUsuario) loginUsuario.value = '';
+        if (loginContraseña) loginContraseña.value = '';
+        if (loginError) loginError.style.display = 'none';
+        
+        if (registroNombre) registroNombre.value = '';
+        if (registroApellido) registroApellido.value = '';
+        if (registroCorreo) registroCorreo.value = '';
+        if (registroContraseña) registroContraseña.value = '';
+        if (registroConfirmar) registroConfirmar.value = '';
+        if (registerError) registerError.style.display = 'none';
+    }
 });
