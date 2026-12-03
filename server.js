@@ -32,6 +32,6 @@ app.use(viewsRouter);
 const router = require("./app/controllers/router"); 
 app.use(router);
 
-app.listen(port, () => {
-    console.log(`Jeopardy app listening on port ${port}`);
+app.listen(PORT, () => {
+    console.log(`Jeopardy app listening on port ${PORT}`);
 });
