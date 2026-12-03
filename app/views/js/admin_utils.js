@@ -1,6 +1,6 @@
 "use strict";
 
-const API_URL = 'http://localhost:3000/';
+const API_URL = window.location.origin + '/';
 
 // Función para hacer peticiones seguras (detecta si el token expiró)
 async function fetchSeguro(url, opciones = {}) {

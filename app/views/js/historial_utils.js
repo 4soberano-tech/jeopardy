@@ -1,6 +1,6 @@
 "use strict";
 
-const API_URL = 'http://localhost:3000/history/';
+const API_URL = window.location.origin + '/';
 
 // Cargar el historial de partidas del usuario
 async function loadHistory() {

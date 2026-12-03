@@ -1,6 +1,6 @@
 "use strict";
 
-const API_URL = 'http://localhost:3000/game/';
+const API_URL = window.location.origin + '/';
 
 // Cargar las primeras 3 categorías de la base de datos para la vista previa
 async function loadBoardPreview() {
