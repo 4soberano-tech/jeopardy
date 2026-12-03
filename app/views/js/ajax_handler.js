@@ -1,5 +1,11 @@
 "use strict";
 
+// Capitaliza la primera letra de un texto
+function capitalizeFirst(text) {
+    if (!text) return '';
+    return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+}
+
 // Función para manejar el login
 document.addEventListener('DOMContentLoaded', () => {
     const btnLogin = document.getElementById('btn-login');
@@ -56,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const confirmPassword = document.getElementById('registro-confirmar').value;
             const errorP = document.getElementById('register-error');
 
-            if (!nombre || !apellido || !correo || !clave) {
+            if (!nombre || !apellido || !email || !password) {
                 errorP.textContent = 'Por favor completa todos los campos.';
                 errorP.style.display = 'block';
                 return;
@@ -119,7 +125,7 @@ function updateNavMenu() {
 
     if (user) {
         navActions.innerHTML = `
-            <span class="text-warning mr-3">Hola, ${user.nombre}</span>
+            <span class="text-warning mr-3">Hola, ${capitalizeFirst(user.nombre)}</span>
             <button class="btn btn-outline-light" onclick="logout()">Cerrar sesión</button>
         `;
     }

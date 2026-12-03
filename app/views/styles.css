@@ -135,15 +135,26 @@ body:has(.auth-tabs a:target) > :not(.auth-overlay) { interactivity: inert; }
   font-size: inherit;
 }
 .auth-submit {
+  background-color: var(--color-primario);
+  color: var(--color-texto); 
+  border: 2px solid var(--color-tablero);
+  transition: all 0.3s ease;
+  font-weight: bold;
+
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 0.375rem;
+  display: inline-block;
+  text-align: center;
   width: 100%;
-  min-height: 42px;
-  border: 0;
-  border-radius: 0;
-  background: #d8d8d8;
-  color: inherit;
-  font-size: inherit;
+  cursor: pointer;
 }
-.auth-submit:hover { background: #c8c8c8; }
+.auth-submit:hover { 
+  background: #c8c8c8; 
+  border: 2px solid #c8c8c8;
+}
+
+
 .auth-switch { margin-top: 18px; text-align: center; }
 .auth-switch a { color: inherit; text-decoration: underline; }
 .table-dark { background: var(--color-secundario); }

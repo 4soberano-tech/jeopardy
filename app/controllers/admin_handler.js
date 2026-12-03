@@ -22,21 +22,19 @@ async function register(nombre, apellido, email, password) {
         throw error;
     }
 
-    // Hashear la contraseña
-    const hashedPassword = await bcrypt.hash(password, 10);
-
     // Crear el usuario con nombre y apellido
+ 
     const newUser = await User.create({
         nombre,
         apellido,
         email,
-        password: hashedPassword
+        password
     });
 
     // Generar token JWT
     const token = jwt.sign({ id: newUser._id }, process.env.JWT_SECRET || 'tu_secreto', { expiresIn: '1h' });
 
-    // Regresar solo lo necesario (sin la contraseña)
+    // Retornar solo lo necesario (sin la contraseña)
     return {
         token,
         user: {

@@ -33,7 +33,7 @@ const userSchema = new mongoose.Schema({
                 // Debe tener al menos una mayúscula
                 const tieneMayuscula = /[A-Z]/.test(value);
                 // Debe tener al menos un carácter especial
-                const tieneEspecial = /[!@#$%^&*(),.?":{}|<>]/.test(value);
+                const tieneEspecial = /[_!@#$%^&*(),.?":{}|<>]/.test(value);
                 
                 return tieneMayuscula && tieneEspecial;
             },
