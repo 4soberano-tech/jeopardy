@@ -3,10 +3,11 @@
 const express = require('express');
 const router = express.Router();
 const dataHandler = require('./../controllers/data_handler');
+const { verifyToken, requireAdmin } = require('../middlewares/admin');
 
 // Crear una nueva categoría
 router.route('/categories')
-    .post(async (req, res) => {
+    .post(verifyToken, requireAdmin, async (req, res) => {
         const { nombre } = req.body;
 
         if (!nombre) {
@@ -26,7 +27,7 @@ router.route('/categories')
 
 // Eliminar una categoría
 router.route('/categories/:id')
-    .delete(async (req, res) => {
+    .delete(verifyToken, requireAdmin, async (req, res) => {
         const id = req.params.id;
 
         try {
@@ -43,7 +44,7 @@ router.route('/categories/:id')
 
 // Crear una nueva pregunta
 router.route('/questions')
-    .post(async (req, res) => {
+    .post(verifyToken, requireAdmin, async (req, res) => {
         const { categoryId, questionData, answerText } = req.body;
 
         if (!categoryId || !questionData || !answerText) {
@@ -70,7 +71,7 @@ router.route('/questions')
 
 // Actualizar o Eliminar una pregunta
 router.route('/questions/:id')
-    .put(async (req, res) => {
+    .put(verifyToken, requireAdmin, async (req, res) => {
         const id = req.params.id;
         const questionData = req.body; 
 

@@ -154,14 +154,14 @@ router.route('/category/:id')
 // POST /game/question - Crear pregunta
 router.route('/question')
     .post(async (req, res) => {
-        const { categoria, texto, respuesta, puntos, dificultad } = req.body;
+        const { categoria, texto, respuestas, puntos, dificultad } = req.body;
 
-        if (!categoria || !texto || !respuesta || !puntos) {
+        if (!categoria || !texto || !respuestas || !puntos) {
             return res.status(400).send("Bad request. Faltan campos obligatorios.");
         }
 
         try {
-            const pregunta = await dataHandler.createQuestion({ categoria, texto, respuesta, puntos, dificultad });
+            const pregunta = await dataHandler.createQuestion({ categoria, texto, respuestas, puntos, dificultad });
             return res.status(201).json(pregunta);
         } catch (e) {
             return res.status(e.status || 400).send(e.message);

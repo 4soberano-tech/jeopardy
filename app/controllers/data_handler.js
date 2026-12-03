@@ -194,12 +194,24 @@ async function createQuestion({ categoria, texto, puntos, dificultad, respuestas
         error.status = 404;
         throw error;
     }
+
     
+    const preguntaExistente = await Question.findOne({ 
+        categoria: cat._id, 
+        texto: texto.trim() 
+    });
+
+    if (preguntaExistente) {
+        const error = new Error('Ya existe una pregunta con ese texto en esta categoría.');
+        error.status = 409; // 409 = Conflict (recurso duplicado)
+        throw error;
+    }
+
     // Crear la pregunta
     const nuevaPregunta = await Question.create({
-        texto,
+        texto: texto.trim(),
         categoria: cat._id,
-        dificultad,  // 'facil', 'media', 'dificil', 'experta'
+        dificultad,
         puntos
     });
 
@@ -207,7 +219,7 @@ async function createQuestion({ categoria, texto, puntos, dificultad, respuestas
     if (respuestas && respuestas.length > 0) {
         const respuestasDocs = respuestas.map(r => ({
             pregunta: nuevaPregunta._id,
-            texto: r.texto,
+            texto: r.texto.trim(),
             correcta: r.correcta
         }));
         await Respuesta.insertMany(respuestasDocs);

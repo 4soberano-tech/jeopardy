@@ -181,8 +181,8 @@ body:has(.auth-tabs a:target) > :not(.auth-overlay) { interactivity: inert; }
   border-radius: 1rem;
   padding: 2rem;
   width: 90%;
-  max-width: 800px;
-  text-align: center;
+  max-width: 600px;
+  text-align: left; 
   color: var(--color-texto);
   position: relative;
   box-shadow: 0 0 50px rgba(246, 226, 142, 0.3);
@@ -301,5 +301,65 @@ body:has(.auth-tabs a:target) > :not(.auth-overlay) { interactivity: inert; }
   .profile-actions .btn {
     width: 100%;
     min-width: unset;
+  }
+}
+
+/* Modal de pregunta */
+
+#modal-pregunta .jeopardy-modal-content {
+  max-width: 600px;
+  max-height: 90vh;      /* No más alto que el 90% de la pantalla */
+  overflow-y: auto;      /* Scroll si el contenido es muy largo */
+  padding: 1.5rem;
+}
+
+#modal-pregunta .form-control {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+}
+
+#modal-pregunta label {
+  font-size: 0.85rem;
+  margin-bottom: 0.2rem;
+}
+
+#lista-respuestas .d-flex {
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#lista-respuestas .input-respuesta-texto {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.6rem;
+}
+
+#lista-respuestas .form-check-label {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+#lista-respuestas .btn-eliminar-respuesta {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+#btn-agregar-respuesta {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+}
+
+#modal-pregunta h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* En móviles, que ocupe casi toda la pantalla */
+@media (max-width: 768px) {
+  #modal-pregunta .jeopardy-modal-content {
+    max-width: 95%;
+    max-height: 95vh;
+    padding: 1rem;
   }
 }
