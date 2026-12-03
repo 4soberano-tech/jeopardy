@@ -5,6 +5,11 @@ let currentBoardData = [];
 let currentQuestionId = null;
 let currentPoints = 0;
 let selectedCategories = [];
+let currentQuestionText = '';
+let currentQuestionDifficulty = '';
+let timerInterval = null;
+let timeLeft = 20; // Segundos del timer
+const TIME_LIMIT = 20;
 
 // Cargar y renderizar el tablero
 async function loadAndRenderBoard() {
@@ -73,7 +78,7 @@ function renderBoard() {
 
                 if (!yaRespondida) {
                     // CAMBIO: Ya no pasamos pregunta.respuesta como 5to parámetro
-                    tileElement.onclick = () => openQuestionModal(pregunta.id, categoria.nombre, pregunta.puntos, pregunta.texto);
+                    tileElement.onclick = () => openQuestionModal(pregunta.id, categoria.nombre, pregunta.puntos, pregunta.texto, pregunta.dificultad);
                     tileElement.setAttribute('aria-label', `${categoria.nombre}, ${puntos} puntos`);
                 } else {
                     tileElement.setAttribute('disabled', 'true');
@@ -92,9 +97,11 @@ function renderBoard() {
 }
 
 // Abrir el Modal
-window.openQuestionModal = function(id, category, points, text) {
+window.openQuestionModal = function(id, category, points, text, difficulty) {
     currentQuestionId = id;
     currentPoints = points;
+    currentQuestionText = text;
+    currentQuestionDifficulty = difficulty 
 
     document.getElementById('modalCategory').textContent = category.toUpperCase();
     document.getElementById('modalPoints').textContent = `${points} PUNTOS`;
@@ -109,7 +116,62 @@ window.openQuestionModal = function(id, category, points, text) {
     document.getElementById('phaseInput').style.display = 'block';
     document.getElementById('phaseResult').style.display = 'none';
     document.getElementById('questionModal').style.display = 'flex';
+
+    startTimer();
 };
+
+// Iniciar el timer regresivo
+function startTimer() {
+    timeLeft = TIME_LIMIT;
+    updateTimerDisplay();
+    
+    // Limpiar cualquier timer anterior
+    if (timerInterval) clearInterval(timerInterval);
+    
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            // Tiempo agotado: enviar respuesta vacía (se marcará como incorrecta)
+            document.getElementById('userAnswerInput').value = '';
+            submitAnswer(true);
+        }
+    }, 1000);
+}
+
+// Actualizar la visualización del timer
+function updateTimerDisplay() {
+    const display = document.getElementById('timerDisplay');
+    const bar = document.getElementById('timerBar');
+    
+    display.textContent = timeLeft;
+    
+    // Cambiar color según el tiempo restante
+    if (timeLeft > 10) {
+        display.style.color = '#4caf50';
+        bar.className = 'progress-bar bg-success';
+    } else if (timeLeft > 5) {
+        display.style.color = '#ffc107';
+        bar.className = 'progress-bar bg-warning';
+    } else {
+        display.style.color = '#ff6b6b';
+        bar.className = 'progress-bar bg-danger';
+    }
+    
+    // Actualizar la barra de progreso
+    const percentage = (timeLeft / TIME_LIMIT) * 100;
+    bar.style.width = `${percentage}%`;
+}
+
+// Detener el timer (cuando se envía la respuesta)
+function stopTimer() {
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
 
 // Cerrar el Modal
 window.closeQuestionModal = function() {
@@ -118,13 +180,19 @@ window.closeQuestionModal = function() {
 };
 
 // Enviar la respuesta al backend
-window.submitAnswer = async function() {
+window.submitAnswer = async function(forced = false) {
     const userAnswer = document.getElementById('userAnswerInput').value.trim();
     
-    if (!userAnswer) {
+    // Si no es forzado, validar que no esté vacío
+    if (!forced && !userAnswer) {
         document.getElementById('inputError').style.display = 'block';
         return;
     }
+
+    stopTimer();
+
+    // Si es forzado (tiempo agotado), ocultar el error por si acaso
+    document.getElementById('inputError').style.display = 'none';
 
     const token = localStorage.getItem('token');
 
@@ -141,7 +209,26 @@ window.submitAnswer = async function() {
         if (!response.ok) throw new Error('Error al validar la respuesta');
 
         const result = await response.json();
-        showResult(result.correct, result.correctAnswer);
+
+        // Guardar el detalle de la respuesta en el historial del estado
+        const state = getGameState();
+        const currentPlayer = state.players[state.currentPlayerIndex];
+        
+        // Detectar si el tiempo se agotó
+        const timeExpired = forced && !userAnswer;
+        
+        markQuestionAnswered(currentQuestionId, {
+            questionText: currentQuestionText,
+            category: document.getElementById('modalCategory').textContent,
+            difficulty: currentQuestionDifficulty,
+            points: currentPoints,
+            playerName: currentPlayer.name,
+            userAnswer: timeExpired ? '(Sin respuesta - tiempo agotado)' : userAnswer,
+            correct: result.correct,
+            correctAnswer: result.correctAnswer
+        });
+
+        showResult(result.correct, result.correctAnswer, timeExpired);
 
     } catch (error) {
         console.error(error);
@@ -149,25 +236,29 @@ window.submitAnswer = async function() {
     }
 };
 
-// Mostrar el resultado (Correcto o Incorrecto) - NUEVA FUNCIÓN
-function showResult(isCorrect, correctAnswer) {
+// Mostrar el resultado
+function showResult(isCorrect, correctAnswer, timeExpired = false) {
     const title = document.getElementById('resultTitle');
     const message = document.getElementById('resultMessage');
 
     if (isCorrect) {
-        title.textContent = '¡CORRECTO! 🎉';
+        title.textContent = '¡CORRECTO!';
         title.style.color = '#4caf50';
         message.textContent = `¡Muy bien! Ganaste ${currentPoints} puntos.`;
         
         const state = getGameState();
         if (state) updateScore(state.currentPlayerIndex, currentPoints);
+    } else if (timeExpired) {
+        title.textContent = 'TIEMPO AGOTADO';
+        title.style.color = '#ff6b6b';
+        message.innerHTML = `No respondiste a tiempo.<br><strong style="color: #f6e28e; font-size: 1.5rem;">La respuesta era: ${correctAnswer}</strong>`;
     } else {
-        title.textContent = 'INCORRECTO ❌';
+        title.textContent = 'INCORRECTO';
         title.style.color = '#ff6b6b';
         message.innerHTML = `La respuesta correcta era: <br><strong style="color: #f6e28e; font-size: 1.5rem;">${correctAnswer}</strong>`;
     }
 
-    markQuestionAnswered(currentQuestionId);
+    stopTimer();
 
     document.getElementById('phaseInput').style.display = 'none';
     document.getElementById('phaseResult').style.display = 'block';
@@ -224,6 +315,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Aparece la casilla para ingresar nombre inmediatamente
+    selectJugadores.dispatchEvent(new Event('change'));
+
     if (btnVerTablero) {
         btnVerTablero.addEventListener('click', async () => {
             // Leer los datos del formulario
@@ -234,7 +328,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const playerNames = [];
             for (let i = 1; i <= numPlayers; i++) {
                 const nameInput = document.getElementById(`player-name-${i}`);
-                playerNames.push(nameInput ? nameInput.value : `Jugador ${i}`);
+                const name = nameInput ? nameInput.value.trim() : '';
+                playerNames.push(name);
+            }
+
+            // Validar que los nombres no estén vacíos
+            for (let i = 0; i < playerNames.length; i++) {
+                if (!playerNames[i]) {
+                    alert(`Por favor escribe el nombre del Jugador ${i + 1}.`);
+                    return; // Detiene la función y no deja avanzar
+                }
             }
 
             // Leer las categorías seleccionadas

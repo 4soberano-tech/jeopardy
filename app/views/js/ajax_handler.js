@@ -50,10 +50,17 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             
             const nombre = document.getElementById('registro-correo').value.split('@')[0]; // usa la parte antes del @ como nombre si no hay campo nombre
+            const apellido = document.getElementById('registro-apellido').value.trim();
             const email = document.getElementById('registro-correo').value;
             const password = document.getElementById('registro-clave').value;
             const confirmPassword = document.getElementById('registro-confirmar').value;
             const errorP = document.getElementById('register-error');
+
+            if (!nombre || !apellido || !correo || !clave) {
+                errorP.textContent = 'Por favor completa todos los campos.';
+                errorP.style.display = 'block';
+                return;
+            }
 
             if (password !== confirmPassword) {
                 errorP.textContent = "Las contraseñas no coinciden.";
@@ -65,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const response = await fetch('http://localhost:3000/auth/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ nombre, email, password })
+                    body: JSON.stringify({ nombre, apellido, email, password })
                 });
 
                 if (!response.ok) {

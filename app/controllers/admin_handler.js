@@ -13,24 +13,38 @@ function generateToken(user) {
 }
 
 // Registrar un usuario nuevo
-async function register(nombre, email, password) {
-    // Verificar que no exista ya
-    const existente = await User.findOne({ email: email.toLowerCase() });
-    if (existente) {
-        const error = new Error('Ya existe una cuenta con ese email.');
-        error.status = 409;
+async function register(nombre, apellido, email, password) {
+    // Verificar si el usuario ya existe
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+        const error = new Error('Este correo ya está registrado.');
+        error.status = 400;
         throw error;
     }
 
-    // En User se encripta la contraseña
-    const newUser = await User.create({ nombre, email, password });
+    // Hashear la contraseña
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Regresar el usuario sin la contraseña
+    // Crear el usuario con nombre y apellido
+    const newUser = await User.create({
+        nombre,
+        apellido,
+        email,
+        password: hashedPassword
+    });
+
+    // Generar token JWT
+    const token = jwt.sign({ id: newUser._id }, process.env.JWT_SECRET || 'tu_secreto', { expiresIn: '1h' });
+
+    // Regresar solo lo necesario (sin la contraseña)
     return {
-        id: newUser._id,
-        nombre: newUser.nombre,
-        email: newUser.email,
-        role: newUser.role
+        token,
+        user: {
+            id: newUser._id,
+            nombre: newUser.nombre,
+            apellido: newUser.apellido,
+            email: newUser.email
+        }
     };
 }
 

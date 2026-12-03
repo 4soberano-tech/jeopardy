@@ -39,6 +39,7 @@
             <th scope="col">Resultado</th>
             <th scope="col">Preguntas respondidas</th>
             <th scope="col">Ganador</th>
+            <th scope="col">Acciones</th>
           </tr>
         </thead>
         <tbody id="history-table-body">
@@ -78,6 +79,16 @@
       </div>
 
       <div class="auth-fields auth-register" role="group" aria-labelledby="cuenta-registro">
+
+        <div class="auth-field">
+          <label for="registro-nombre">Nombre</label>
+          <input class="form-control" id="registro-nombre" type="text" autocomplete="given-name" placeholder="Ej. Natalia">
+        </div>
+        <div class="auth-field">
+          <label for="registro-apellido">Apellido</label>
+          <input class="form-control" id="registro-apellido" type="text" autocomplete="family-name" placeholder="Ej. López">
+        </div>
+
         <div class="auth-field">
           <label for="registro-correo">Correo electrónico</label>
           <input class="form-control" id="registro-correo" type="email" autocomplete="email">

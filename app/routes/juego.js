@@ -100,16 +100,36 @@ router.route('/question/:id/answer')
         const { id } = req.params;
         const { answer } = req.body;
 
-        if (!answer || typeof answer !== 'string') {
-            return res.status(400).send("Bad request. Debes enviar una respuesta en texto.");
+        // Aceptar respuestas vacías (cuando el tiempo se agota)
+        if (answer === undefined || answer === null) {
+            return res.status(400).send("Bad request. El campo 'answer' es obligatorio.");
         }
 
         try {
+            // Si la respuesta está vacía, marcarla como incorrecta automáticamente
+            if (answer.trim() === '') {
+                return res.status(200).json({
+                    correct: false,
+                    correctAnswer: await getCorrectAnswer(id)
+                });
+            }
+
             const resultado = await dataHandler.checkAnswer(id, answer);
             return res.status(200).json(resultado);
         } catch (e) {
             return res.status(400).send(e.message);
         }
     });
+
+// Función auxiliar para obtener la respuesta correcta
+async function getCorrectAnswer(questionId) {
+    const question = await require('../models/Question').findById(questionId);
+    if (!question) return 'Desconocida';
+
+    const Respuesta = require('../models/Respuesta');
+    const respCorrecta = await Respuesta.findOne({ pregunta: question._id, correcta: true });
+    
+    return respCorrecta ? respCorrecta.texto : 'Sin respuesta';
+}
 
 module.exports = router;

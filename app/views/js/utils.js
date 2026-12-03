@@ -14,7 +14,8 @@ function initGameSession(gameName = "Partida clásica", numPlayers = 1, totalQue
         players: players,
         currentPlayerIndex: 0,
         answeredQuestions: [],
-        totalQuestions: totalQuestions
+        totalQuestions: totalQuestions,
+        history: []
     };
     saveGameState(defaultState);
 }
@@ -69,11 +70,13 @@ function nextTurn() {
     }
 }
 
-// Marcar una pregunta como respondida
-function markQuestionAnswered(questionId) {
+// Marcar una pregunta como respondida y guardar el detalle
+function markQuestionAnswered(questionId, details = {}) {
     const state = getGameState();
     if (state && !state.answeredQuestions.includes(questionId)) {
         state.answeredQuestions.push(questionId);
+        // Guardamos el detalle de la respuesta para mostrarlo en resultado.html
+        state.history.push(details); 
         saveGameState(state);
     }
 }

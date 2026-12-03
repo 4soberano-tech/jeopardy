@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resultado | Jeopardy!</title>
+  <title>Resultado de la partida | Jeopardy!</title>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,22 +15,40 @@
     <a href="tablero.html">Tablero</a><a href="historial.html">Historial</a>
     <a href="perfil.html">Perfil</a><a href="admin.html">Administración</a>
   </div>
-  <div class="nav-actions">
+  <div class="nav-actions" id="nav-actions">
     <a class="btn btn-outline-light" href="#cuenta-ingresar" aria-haspopup="dialog">Ingresar</a>
     <a class="btn btn-gold" href="#cuenta-registro" aria-haspopup="dialog">Registrarse</a>
   </div>
 </nav></header>
   <main id="contenido" class="container screen">
     <h1>Resultado de la partida</h1>
-    <p class="muted">Ejemplo · Partida clásica · 1 acierto · 1 error</p>
-    <section class="surface my-3"><h2>Jugador 1</h2><p>100 puntos · Victoria</p></section>
+    <p class="muted" id="results-summary">Cargando...</p>
+
+    <!-- Podium de jugadores (dinámico)-->
+    <div id="results-players" class="my-4"></div>
+
     <h2>Resumen de respuestas</h2>
-    <div class="table-responsive"><table class="table table-dark">
-  <thead><tr><th scope="col">Pregunta</th><th scope="col">Dificultad</th><th scope="col">Respuesta enviada</th><th scope="col">Resultado</th></tr></thead>
-  <tbody><tr><td>¿En qué país se construyeron las pirámides de Guiza?</td><td>Inicial</td><td>Egipto</td><td>Correcta</td></tr>
-    <tr><td>¿Cuál es la capital de Canadá?</td><td>Media</td><td>Toronto</td><td>Incorrecta · Ottawa</td></tr></tbody>
-</table></div>
-    <div class="actions"><a class="btn btn-gold" href="tablero.html">Regresar al tablero</a> <a class="btn btn-outline-light" href="historial.html">Consultar estadísticas</a></div>
+    <div class="table-responsive">
+      <table class="table table-dark">
+        <thead>
+          <tr>
+            <th scope="col">Pregunta</th>
+            <th scope="col">Dificultad</th>
+            <th scope="col">Puntaje</th>
+            <th scope="col">Respuesta enviada</th>
+            <th scope="col">Resultado</th>
+          </tr>
+        </thead>
+        <tbody id="results-history-body">
+          <tr><td colspan="5" class="text-center">Cargando respuestas...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions my-4">
+      <a class="btn btn-gold" href="tablero.html">Regresar al tablero</a>
+      <a class="btn btn-outline-light" href="historial.html">Consultar estadísticas</a>
+    </div>
   </main>
   <footer class="site-footer"><div class="container site-nav">
     <a class="brand" href="home.html">JEOPARDY<span>!</span></a>
@@ -46,7 +64,6 @@
         <a id="cuenta-registro" href="#cuenta-registro">Registrarse</a>
       </nav>
 
-      <!-- Modal login -->
       <div class="auth-fields auth-login" role="group" aria-labelledby="cuenta-ingresar">
         <div class="auth-field">
           <label for="login-usuario">Correo electrónico / usuario</label>
@@ -60,9 +77,18 @@
         <button class="btn auth-submit" type="button" id="btn-login">Ingresar</button>
         <p class="auth-switch">¿No tienes cuenta? <a href="#cuenta-registro">Regístrate aquí</a></p>
       </div>
-      
-      <!-- Modal registro -->
+
       <div class="auth-fields auth-register" role="group" aria-labelledby="cuenta-registro">
+
+        <div class="auth-field">
+          <label for="registro-nombre">Nombre</label>
+          <input class="form-control" id="registro-nombre" type="text" autocomplete="given-name" placeholder="Ej. Natalia">
+        </div>
+        <div class="auth-field">
+          <label for="registro-apellido">Apellido</label>
+          <input class="form-control" id="registro-apellido" type="text" autocomplete="family-name" placeholder="Ej. López">
+        </div>
+
         <div class="auth-field">
           <label for="registro-correo">Correo electrónico</label>
           <input class="form-control" id="registro-correo" type="email" autocomplete="email">
@@ -81,5 +107,6 @@
     </div>
   </section>
   <script src="js/ajax_handler.js"></script>
+  <script src="js/resultado_utils.js"></script>
 </body>
 </html>

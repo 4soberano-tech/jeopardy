@@ -8,14 +8,14 @@ const { verifyToken } = require('../middlewares/admin');
 // POST /auth/register
 router.route('/register')
     .post(async (req, res) => {
-        const { nombre, email, password } = req.body;
+        const { nombre, apellido, email, password } = req.body;
 
-        if (!nombre || !email || !password) {
-            return res.status(400).send("Bad request. Faltan campos: 'nombre', 'email' o 'password'.");
+        if (!nombre || !apellido || !email || !password) {
+            return res.status(400).send("Bad request. Faltan campos: 'nombre', 'apellido', 'email' o 'password'.");
         }
 
         try {
-            const user = await authHandler.register(nombre, email, password);
+            const user = await authHandler.register(nombre, apellido, email, password); // 👈 Pasamos apellido
             return res.status(201).json({
                 message: 'Usuario registrado exitosamente.',
                 data: user

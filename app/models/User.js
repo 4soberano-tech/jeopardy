@@ -10,6 +10,12 @@ const userSchema = new mongoose.Schema({
         trim: true,
         maxlength: [50, 'El nombre no puede superar los 50 caracteres']
     },
+    apellido: { 
+        type: String,
+         required: true, 
+         trim: true,
+         maxlength: [50, 'El nombre no puede superar los 50 caracteres']
+    },
     email: {
         type: String,
         required: [true, 'El email es obligatorio'],

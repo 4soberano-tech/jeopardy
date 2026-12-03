@@ -9,7 +9,7 @@ async function loadHistory() {
     // Si no hay token, no puede ver el historial
     if (!token) {
         document.getElementById('history-subtitle').textContent = 'Debes iniciar sesión para ver tu historial.';
-        document.getElementById('history-table-body').innerHTML = '<tr><td colspan="5" class="text-center">No hay sesión activa</td></tr>';
+        document.getElementById('history-table-body').innerHTML = '<tr><td colspan="6" class="text-center">No hay sesión activa</td></tr>';
         return;
     }
 
@@ -28,7 +28,7 @@ async function loadHistory() {
 
     } catch (error) {
         console.error('Error cargando historial:', error);
-        document.getElementById('history-table-body').innerHTML = '<tr><td colspan="5" class="text-center" style="color: red;">Error al cargar el historial</td></tr>';
+        document.getElementById('history-table-body').innerHTML = '<tr><td colspan="6" class="text-center" style="color: red;">Error al cargar el historial</td></tr>';
     }
 }
 
@@ -42,7 +42,7 @@ function renderHistory(games) {
 
     // Si no hay partidas jugadas
     if (games.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center">Aún no has jugado ninguna partida</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center">Aún no has jugado ninguna partida</td></tr>';
         subtitle.textContent = 'Sin partidas registradas';
         statTotal.textContent = 'Partidas · 0';
         statWins.textContent = 'Victorias · 0';
@@ -59,10 +59,16 @@ function renderHistory(games) {
 
     // Calcular victorias y derrotas
     games.forEach(game => {
-        if (game.winnerName === userName) {
-            wins++;
+        const esUnSoloJugador = game.players.length === 1;
+        
+        if (esUnSoloJugador) {
+            wins++; // Si es 1 jugador, siempre es Victoria
         } else {
-            losses++;
+            if (game.winnerName.toLowerCase() === userName.toLowerCase()) {
+                wins++;
+            } else {
+                losses++;
+            }
         }
     });
 
@@ -80,12 +86,20 @@ function renderHistory(games) {
         const tr = document.createElement('tr');
         
         // Determinar si el usuario ganó esta partida específica
-        const userWon = game.winnerName === userName;
-        const resultado = userWon ? 'Victoria' : 'Derrota';
-        const resultadoClass = userWon ? 'text-success' : 'text-danger';
+        const esUnSoloJugador = game.players.length === 1;
+        let resultado, resultadoClass;
+        
+        if (esUnSoloJugador) {
+            resultado = 'Victoria';
+            resultadoClass = 'text-success';
+        } else {
+            const userWon = game.winnerName.toLowerCase() === userName.toLowerCase();
+            resultado = userWon ? 'Victoria' : 'Derrota';
+            resultadoClass = userWon ? 'text-success' : 'text-danger';
+        }
 
         // Buscar el puntaje del usuario en esta partida
-        const userGame = game.players.find(p => p.name === userName);
+        const userGame = game.players.find(p => p.name.toLowerCase() === userName.toLowerCase());
         const score = userGame ? userGame.score : 0;
 
         tr.innerHTML = `
@@ -94,6 +108,11 @@ function renderHistory(games) {
             <td class="${resultadoClass}"><strong>${resultado}</strong></td>
             <td>${game.answeredQuestions} de ${game.totalQuestions}</td>
             <td>${game.winnerName}</td>
+            <td>
+                <a href="resultado.html?id=${game._id}" class="btn btn-sm btn-outline-light">
+                    Ver resumen
+                </a>
+            </td>
         `;
         
         tbody.appendChild(tr);
