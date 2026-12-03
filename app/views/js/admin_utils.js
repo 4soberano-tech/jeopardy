@@ -96,7 +96,7 @@ function setupModals() {
         div.innerHTML = `
             <input type="text" class="form-control mr-2 input-respuesta-texto" placeholder="Ej. París" value="${texto}" style="flex: 1;">
             <div class="form-check mr-3">
-                <input class="form-check-input input-respuesta-correcta" type="checkbox" ${correcta ? 'checked' : ''}>
+                <input class="form-check-input input-respuesta-correcta" type="radio" name="respuesta-correcta" ${correcta ? 'checked' : ''}>
                 <label class="form-check-label text-warning" style="font-size: 0.9rem;">Correcta</label>
             </div>
             <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-respuesta">X</button>
@@ -115,7 +115,6 @@ function setupModals() {
         document.getElementById('modal-pregunta-title').textContent = 'Nueva Pregunta';
         document.getElementById('pregunta-texto').value = '';
         document.getElementById('pregunta-puntos').value = '100';
-        document.getElementById('pregunta-dificultad').value = 'Inicial';
         document.getElementById('lista-respuestas').innerHTML = ''; // Limpiar respuestas anteriores
         
         await loadCategoriasSelect();
@@ -136,7 +135,14 @@ function setupModals() {
         const categoria = document.getElementById('pregunta-categoria').value;
         const texto = document.getElementById('pregunta-texto').value.trim();
         const puntos = parseInt(document.getElementById('pregunta-puntos').value);
-        const dificultad = document.getElementById('pregunta-dificultad').value;
+        
+        // Calcular dificultad automáticamente según los puntos
+        let dificultad;
+        if (puntos === 100) dificultad = 'facil';
+        else if (puntos === 200) dificultad = 'media';
+        else if (puntos === 300) dificultad = 'dificil';
+        else if (puntos === 400 || puntos === 500) dificultad = 'experta';
+        else dificultad = 'media'; // fallback
 
         // Recopilar respuestas
         const filasRespuestas = document.querySelectorAll('#lista-respuestas > div');
@@ -344,47 +350,6 @@ async function loadCategoriasSelect() {
     }
 }
 
-// Eliminar categoría
-window.eliminarCategoria = async function(id, nombre) {
-    if (!confirm(`¿Seguro que quieres eliminar la categoría "${nombre}" y todas sus preguntas?`)) return;
-
-    try {
-        const response = await fetch(`${API_URL}game/category/${id}`, {
-            method: 'DELETE',
-            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-        });
-
-        if (!response.ok) throw new Error('Error');
-
-        loadCategorias();
-        loadPreguntas();
-        alert('Categoría eliminada.');
-    } catch (error) {
-        console.error(error);
-        alert('Error al eliminar la categoría.');
-    }
-};
-
-// Eliminar pregunta
-window.eliminarPregunta = async function(id) {
-    if (!confirm('¿Seguro que quieres eliminar esta pregunta?')) return;
-
-    try {
-        const response = await fetch(`${API_URL}game/question/${id}`, {
-            method: 'DELETE',
-            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-        });
-
-        if (!response.ok) throw new Error('Error');
-
-        loadPreguntas();
-        alert('Pregunta eliminada.');
-    } catch (error) {
-        console.error(error);
-        alert('Error al eliminar la pregunta.');
-    }
-};
-
 // Eliminar usuario
 window.eliminarUsuario = async function(id) {
     if (!confirm('¿Seguro que quieres eliminar este usuario?')) return;
@@ -409,3 +374,200 @@ window.eliminarUsuario = async function(id) {
 window.closeModal = function(id) {
     document.getElementById(id).style.display = 'none';
 };
+
+// Cargar usuarios en la tabla
+async function loadUsuarios() {
+    try {
+        const response = await fetch('http://localhost:3000/admin/users', {
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
+        
+        if (!response.ok) throw new Error('Error al cargar');
+
+        const usuarios = await response.json();
+        const container = document.getElementById('usuarios-list');
+        container.innerHTML = '';
+
+        // Obtener mi propio ID para no mostrar el botón de borrar a mí mismo
+        const userRaw = localStorage.getItem('user');
+        const myId = userRaw ? JSON.parse(userRaw).id : null;
+
+        const table = document.createElement('table');
+        table.className = 'table table-dark';
+        table.innerHTML = `
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        `;
+
+        const tbody = table.querySelector('tbody');
+        
+        usuarios.forEach(u => {
+            const esYo = u._id === myId;
+            const esAdmin = u.role === 'admin';
+            
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${u.nombre}</td>
+                <td>${u.apellido}</td>
+                <td>${u.email}</td>
+                <td>${u.role}</td>
+                <td>
+                    ${ (esYo || esAdmin) 
+                        ? '<span class="text-warning">Protegido</span>' 
+                        : `<button class="btn btn-sm btn-outline-danger" onclick="eliminarUsuario('${u._id}')">Eliminar</button>` 
+                    }
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        container.appendChild(table);
+    } catch (error) {
+        console.error(error);
+        document.getElementById('usuarios-list').innerHTML = '<p class="text-danger">Error al cargar usuarios. (Revisa la consola)</p>';
+    }
+}
+
+// Eliminar usuario
+window.eliminarUsuario = async function(id) {
+    if (!confirm('¿Seguro que quieres eliminar este usuario? Esta acción no se puede deshacer.')) return;
+
+    try {
+        const response = await fetch(`http://localhost:3000/admin/users/${id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
+
+        if (!response.ok) {
+            const msg = await response.text();
+            throw new Error(msg);
+        }
+
+        loadUsuarios(); // Recargar la tabla
+        alert('Usuario eliminado.');
+    } catch (error) {
+        console.error(error);
+        alert('Error: ' + error.message);
+    }
+};
+
+// Eliminar categoría
+window.eliminarCategoria = async function(id, nombre) {
+    if (!confirm(`¿Seguro que quieres eliminar la categoría "${nombre}" y todas sus preguntas?`)) return;
+
+    try {
+        const response = await fetch(`${API_URL}game/category/${id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
+
+        if (!response.ok) {
+            const errorMsg = await response.text();
+            throw new Error(errorMsg);
+        }
+
+        loadCategorias();
+        loadPreguntas();
+        alert('Categoría eliminada.');
+    } catch (error) {
+        console.error(error);
+        alert('Error al eliminar la categoría: ' + error.message);
+    }
+};
+
+// Eliminar pregunta
+window.eliminarPregunta = async function(id) {
+    if (!confirm('¿Seguro que quieres eliminar esta pregunta?')) return;
+
+    try {
+        const response = await fetch(`${API_URL}game/question/${id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
+
+        if (!response.ok) {
+            const errorMsg = await response.text();
+            throw new Error(errorMsg);
+        }
+
+        loadPreguntas();
+        alert('Pregunta eliminada.');
+    } catch (error) {
+        console.error(error);
+        alert('Error al eliminar la pregunta: ' + error.message);
+    }
+};
+
+// Guardar pregunta
+document.getElementById('btn-guardar-pregunta').addEventListener('click', async () => {
+    const categoria = document.getElementById('pregunta-categoria').value;
+    const texto = document.getElementById('pregunta-texto').value.trim();
+    const puntos = parseInt(document.getElementById('pregunta-puntos').value);
+
+    // Calcular dificultad automáticamente
+    let dificultad;
+    if (puntos === 100) dificultad = 'facil';
+    else if (puntos === 200) dificultad = 'media';
+    else if (puntos === 300) dificultad = 'dificil';
+    else if (puntos === 400 || puntos === 500) dificultad = 'experta';
+    else dificultad = 'media';
+
+    // Recopilar respuestas
+    const filasRespuestas = document.querySelectorAll('#lista-respuestas > div');
+    const respuestas = [];
+    let hayCorrecta = false;
+
+    filasRespuestas.forEach(fila => {
+        const textoResp = fila.querySelector('.input-respuesta-texto').value.trim();
+        const esCorrecta = fila.querySelector('.input-respuesta-correcta').checked;
+        
+        if (textoResp) {
+            respuestas.push({ texto: textoResp, correcta: esCorrecta });
+            if (esCorrecta) hayCorrecta = true;
+        }
+    });
+
+    if (!categoria || !texto) {
+        alert('Por favor completa la categoría y el texto de la pregunta.');
+        return;
+    }
+    if (respuestas.length === 0) {
+        alert('Debes agregar al menos una respuesta.');
+        return;
+    }
+    if (!hayCorrecta) {
+        alert('Debes marcar una respuesta como "Correcta".');
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}game/question`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            },
+            body: JSON.stringify({ categoria, texto, puntos, dificultad, respuestas })
+        });
+
+        if (!response.ok) {
+            const errorMsg = await response.text();
+            throw new Error(errorMsg);
+        }
+
+        closeModal('modal-pregunta');
+        loadPreguntas();
+        alert('Pregunta y respuestas creadas exitosamente.');
+    } catch (error) {
+        console.error(error);
+        alert('Hubo un error al crear la pregunta: ' + error.message);
+    }
+});

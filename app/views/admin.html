@@ -99,31 +99,16 @@
         <div id="lista-respuestas" class="mb-2"></div>
         <button type="button" class="btn btn-sm btn-outline-light" id="btn-agregar-respuesta">+ Agregar respuesta</button>
     </div>
-      <div class="row">
-        <div class="col-md-6">
-          <div class="form-group">
-            <label for="pregunta-puntos">Puntos</label>
-            <select class="form-control" id="pregunta-puntos">
-              <option value="100">100</option>
-              <option value="200">200</option>
-              <option value="300">300</option>
-              <option value="400">400</option>
-              <option value="500">500</option>
-            </select>
-          </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label for="pregunta-dificultad">Dificultad</label>
-                <select class="form-control" id="pregunta-dificultad">
-                <option value="facil">Fácil (100 pts)</option>
-                <option value="media">Media (200 pts)</option>
-                <option value="dificil">Difícil (300 pts)</option>
-                <option value="experta">Experta (400-500 pts)</option>
-                </select>
-            </div>
-        </div>
-      </div>
+      <div class="form-group">
+        <label for="pregunta-puntos">Puntos (la dificultad se calcula automáticamente)</label>
+        <select class="form-control" id="pregunta-puntos">
+            <option value="100">100 - Fácil</option>
+            <option value="200">200 - Media</option>
+            <option value="300">300 - Difícil</option>
+            <option value="400">400 - Experta</option>
+            <option value="500">500 - Experta</option>
+        </select>
+    </div>
       <button class="btn btn-gold btn-lg" id="btn-guardar-pregunta">Guardar</button>
     </div>
   </div>

@@ -197,13 +197,13 @@ async function createQuestion({ categoria, texto, puntos, dificultad, respuestas
     
     // Crear la pregunta
     const nuevaPregunta = await Question.create({
-        categoria: cat._id,
         texto,
-        puntos,
-        dificultad
+        categoria: cat._id,
+        dificultad,  // 'facil', 'media', 'dificil', 'experta'
+        puntos
     });
 
-    // 2. Crear las respuestas vinculadas a la pregunta
+    // Crear las respuestas
     if (respuestas && respuestas.length > 0) {
         const respuestasDocs = respuestas.map(r => ({
             pregunta: nuevaPregunta._id,
