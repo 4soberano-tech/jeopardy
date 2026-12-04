@@ -26,7 +26,7 @@ async function loadAndRenderBoard() {
         const token = localStorage.getItem('token');
         const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
 
-        const response = await fetch(API_URL, { headers });
+        const response = await fetch(`${API_URL}game/`, { headers });
         if (!response.ok) throw new Error(`Error ${response.status}`);
 
         currentBoardData = await response.json();
@@ -197,7 +197,7 @@ window.submitAnswer = async function(forced = false) {
     const token = localStorage.getItem('token');
 
     try {
-        const response = await fetch(`http://localhost:3000/game/question/${currentQuestionId}/answer`, {
+        const response = await fetch(`${API_URL}game/question/${currentQuestionId}/answer`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -356,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const token = localStorage.getItem('token');
                 const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
-                const response = await fetch(API_URL, { headers });
+                const response = await fetch(`${API_URL}game/`, { headers });
                 if (!response.ok) throw new Error(`Error ${response.status}`);
                 
                 currentBoardData = await response.json();
@@ -422,7 +422,7 @@ async function loadCategoriesForLobby() {
         const token = localStorage.getItem('token');
         const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
 
-        const response = await fetch('http://localhost:3000/game/', { headers });
+        const response = await fetch(`${API_URL}game/`, { headers });
         if (!response.ok) throw new Error('Error al cargar categorías');
 
         const boardData = await response.json();
@@ -470,7 +470,7 @@ window.finishGame = async function() {
     const token = localStorage.getItem('token');
 
     try {
-        await fetch('http://localhost:3000/history/', {
+        await fetch(`${API_URL}history/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

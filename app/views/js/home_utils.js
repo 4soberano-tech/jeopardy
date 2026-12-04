@@ -8,7 +8,7 @@ async function loadBoardPreview() {
     if (!container) return;
 
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(`${API_URL}game/`)
         if (!response.ok) throw new Error('Error al cargar');
 
         const boardData = await response.json();
@@ -41,11 +41,6 @@ async function loadBoardPreview() {
         container.innerHTML = '<p class="text-center" style="color: red; grid-column: 1 / -1;">No se pudieron cargar las categorías</p>';
     }
 }
-
-// Ejecutar al cargar la página
-document.addEventListener('DOMContentLoaded', () => {
-    loadBoardPreview();
-});
 
 // Ejecutar al cargar
 document.addEventListener('DOMContentLoaded', () => {

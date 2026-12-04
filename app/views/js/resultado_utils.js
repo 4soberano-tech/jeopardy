@@ -79,7 +79,7 @@ async function loadGameDetails() {
     const token = localStorage.getItem('token');
 
     try {
-        const response = await fetch(`http://localhost:3000/history/${gameId}`, {
+        const response = await fetch(`${API_URL}history/${gameId}`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
 

@@ -15,10 +15,8 @@ async function loadHistory() {
 
     try {
         // Pedir las partidas al backend
-        const response = await fetch(API_URL, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+        const response = await fetch(`${API_URL}history/`, {
+            headers: { 'Authorization': `Bearer ${token}` }
         });
 
         if (!response.ok) throw new Error('Error al cargar el historial');
