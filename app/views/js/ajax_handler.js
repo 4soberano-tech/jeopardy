@@ -1,5 +1,7 @@
 "use strict";
 
+const API_URL = window.location.origin + '/';
+
 // Capitaliza la primera letra de un texto
 function capitalizeFirst(text) {
     if (!text) return '';
@@ -18,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const errorP = document.getElementById('login-error');
 
             try {
-                const response = await fetch('http://localhost:3000/auth/login', {
+                const response = await fetch(`${API_URL}auth/login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, password })
@@ -75,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
-                const response = await fetch('http://localhost:3000/auth/register', {
+                const response = await fetch(`${API_URL}auth/register`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ nombre, apellido, email, password })
