@@ -43,7 +43,7 @@ app.use((req, res) => {
     }
     
     // Si es una página web, devuelve el HTML de error
-    res.status(404).sendFile(path.join(__dirname, 'views', '404.html'));
+    res.status(404).sendFile(path.join(__dirname, 'app', 'views', '404.html'));
 });
 
 app.listen(PORT, () => {
