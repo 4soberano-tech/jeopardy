@@ -39,26 +39,59 @@ async function deleteCategory(categoryId) {
 
 // PREGUNTAS Y TABLERO
 
+function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
 async function getBoard() {
     const categorias = await Category.find();
     const board = [];
+    const puntosNiveles = [100, 200, 300, 400, 500];
 
     for (let cat of categorias) {
         const preguntas = await Question.find({ categoria: cat._id });
         const preguntasCompletas = [];
 
+        // Agrupar por puntos y elegir 1 al azar por nivel
+        const porPuntos = {};
         for (let preg of preguntas) {
-            const respCorrecta = await Respuesta.findOne({ pregunta: preg._id, correcta: true });
-            
-            // Construir el objeto
+            if (!porPuntos[preg.puntos]) porPuntos[preg.puntos] = [];
+            porPuntos[preg.puntos].push(preg);
+        }
+
+        const elegidas = [];
+        const idsElegidos = new Set();
+        for (let puntos of puntosNiveles) {
+            const grupo = porPuntos[puntos] || [];
+            if (grupo.length > 0) {
+                const elegida = grupo[Math.floor(Math.random() * grupo.length)];
+                elegidas.push(elegida);
+                idsElegidos.add(String(elegida._id));
+            }
+        }
+
+        // Si faltan niveles, rellenar con preguntas aleatorias restantes
+        if (elegidas.length < 5) {
+            const restantes = shuffle(preguntas.filter(p => !idsElegidos.has(String(p._id))));
+            while (elegidas.length < 5 && restantes.length > 0) {
+                elegidas.push(restantes.pop());
+            }
+        }
+
+        for (let preg of shuffle(elegidas)) {
+            // Construir el objeto sin exponer la respuesta correcta
             preguntasCompletas.push({
                 id: preg._id,
                 texto: preg.texto,
                 categoria: preg.categoria,
                 dificultad: preg.dificultad,
                 puntos: preg.puntos,
-                isRevealed: preg.isRevealed,
-                respuesta: respCorrecta ? respCorrecta.texto : "Sin respuesta"
+                isRevealed: preg.isRevealed
             });
         }
 
@@ -70,23 +103,21 @@ async function getBoard() {
         });
     }
 
-    return board;
+    // Orden aleatorio de categorías para que cada partida varíe
+    return shuffle(board);
 }
 
 async function getQuestionById(questionId) {
     const pregunta = await Question.findById(questionId);
     if (!pregunta) return undefined;
 
-    const respCorrecta = await Respuesta.findOne({ pregunta: pregunta._id, correcta: true });
-    
     return {
         id: pregunta._id,
         texto: pregunta.texto,
         categoria: pregunta.categoria,
         dificultad: pregunta.dificultad,
         puntos: pregunta.puntos,
-        isRevealed: pregunta.isRevealed,
-        respuesta: respCorrecta ? respCorrecta.texto : "Sin respuesta"
+        isRevealed: pregunta.isRevealed
     };
 }
 

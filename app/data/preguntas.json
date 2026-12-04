@@ -286,5 +286,565 @@
     "dificultad": "dificil",
     "puntos": 300,
     "isRevealed": false
+  },
+  {
+    "id": "634ca7b8-1957-439d-a7d9-7ff3c6960821",
+    "texto": "¿En qué año llegó Cristóbal Colón a América?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "884e089d-0177-4acd-bc96-6af8076f37c5",
+    "texto": "¿Quién fue el primer presidente de México?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "1e20610e-462b-4694-a591-e08a303c0334",
+    "texto": "¿Qué imperio construyó el Coliseo de Roma?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "0587f079-689b-455d-9ef8-a3f1f4f8bc50",
+    "texto": "¿En qué siglo ocurrió la Revolución Francesa?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "c4f932f4-cdc3-4762-b3cd-baf6121d05e1",
+    "texto": "¿Qué tratado puso fin a la Primera Guerra Mundial en 1919?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "954df29d-19af-434e-9bd9-4389dda934ca",
+    "texto": "¿Quién lideró la independencia de la India?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "6a90af89-6aad-4cd9-8bbe-2e1bded0e78d",
+    "texto": "¿Qué faraón ordenó construir la Gran Pirámide de Guiza?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "1f5a07d4-b44a-4732-8a5c-c3ea7d7eab52",
+    "texto": "¿En qué año se proclamó la Constitución de Cádiz?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "d0a3349c-04d4-4c1a-9ef5-7dff78365a77",
+    "texto": "¿Qué batalla en 732 detuvo el avance musulmán en Europa occidental?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "af4dced6-d608-41cc-9cc2-f5105f6a8507",
+    "texto": "¿Qué emperador bizantino codificó el derecho romano en el Corpus Juris Civilis?",
+    "categoria": "a6224039-a1ba-4329-855b-34d22b77b26d",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "c859251f-3be1-4968-84aa-39306a281ded",
+    "texto": "¿Qué planeta es conocido como el planeta rojo?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "f50321b5-f593-4a9d-9239-91c6a33d6f9a",
+    "texto": "¿Cuál es el símbolo químico del hidrógeno?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "4b488d6b-6769-4b3b-a43b-b27c2e2cc5b8",
+    "texto": "¿Qué gas absorben las plantas para hacer fotosíntesis?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "4ba613d4-2164-4f85-80a2-18a722c9bf23",
+    "texto": "¿Cuál es el órgano principal del sistema nervioso?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "958695e8-dffc-49bb-85ae-ec13e9e15d19",
+    "texto": "¿Qué fuerza mantiene a los planetas en órbita alrededor del Sol?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "031cac8e-6885-41c6-8d8f-d50b279436d6",
+    "texto": "¿Cuál es la unidad de medida de la energía en el SI?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "6b05b644-4d08-4fe1-a93f-287ae38f46d5",
+    "texto": "¿Qué elemento tiene el símbolo Au en la tabla periódica?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "db64b726-c560-4652-bfc5-7691c36ef99d",
+    "texto": "¿Qué científico propuso la teoría de la relatividad?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "731c833f-e05e-4ab1-aa16-d60e00bb0454",
+    "texto": "¿Qué partícula subatómica tiene carga positiva?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "18850345-447e-4bb7-bd58-30f1df9d8f6f",
+    "texto": "¿Cuál es el proceso por el que una estrella convierte hidrógeno en helio?",
+    "categoria": "be4b0417-aa4b-408c-addb-2f2ca39c248a",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "7d46f580-a906-4fa6-9bef-c0a67d3fd252",
+    "texto": "¿Cuál es la capital de Francia?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "05cd771d-7dc3-4c6e-9925-b024ecbdccae",
+    "texto": "¿En qué continente se encuentra Brasil?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "51396e34-b9e5-4571-a1b7-d5a740a96d43",
+    "texto": "¿Cuál es el océano más grande del planeta?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "96582374-da7e-41f9-b173-de75386fa0cb",
+    "texto": "¿Qué país tiene como capital a Tokio?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "39c4af3b-b475-48f2-802a-69e69d9e08ef",
+    "texto": "¿Cuál es la capital de Australia?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "06ef03da-5634-4ce1-a411-353581bee708",
+    "texto": "¿Qué desierto es el más grande cálido del mundo?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "705f1f22-5315-4e2c-9c05-c015007023c3",
+    "texto": "¿Qué canal conecta el mar Rojo con el Mediterráneo?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "e83c67ab-fcda-44c0-81a1-d82bbd395051",
+    "texto": "¿Cuál es la capital de Noruega?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "fc67924e-ee49-4c48-8c2f-02fe843eb087",
+    "texto": "¿Qué estrecho separa Italia de Sicilia?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "ef35abcb-a012-4b81-9957-4c0a113e8f10",
+    "texto": "¿Qué país africano tiene como capital a Abuya?",
+    "categoria": "cddc290d-4c52-4f99-8aa8-dd6bbd04b5ae",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "34a5b063-311e-4787-b958-edb9e6102007",
+    "texto": "¿Cómo se llama el mago niño de las películas de J.K. Rowling?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "c6b23840-210b-4bf5-ab79-d546dc67e602",
+    "texto": "¿Qué superhéroe usa un escudo con una estrella?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "6038b7b0-0045-4313-9f33-cc358c56a140",
+    "texto": "¿En qué serie aparece el personaje de Walter White?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "c9aa0a73-6166-4420-aa7c-e6c756c007c8",
+    "texto": "¿Qué cantante lanzó el álbum '1989'?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "6aec82bd-5db8-4260-83d6-15bc1f88a5a9",
+    "texto": "¿Qué película animada de Pixar trata de emociones dentro de la mente?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "099e2c86-6256-4414-8b94-f36c4a468ca0",
+    "texto": "¿Qué grupo coreano lanzó 'Dynamite' en 2020?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "ad5f1971-9840-4597-92ee-0373cf6dbfbe",
+    "texto": "¿Quién interpretó a Jack Dawson en Titanic?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "73579250-4e39-41dc-a8f8-aeedeaf46c38",
+    "texto": "¿Qué serie de Netflix está ambientada en Hawkins?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "e4f10f95-00bd-413c-960c-bda8f6ff09e4",
+    "texto": "¿Qué álbum de The Beatles salió en 1967 y es considerado conceptual?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "834daa78-a6a7-4f02-8a5d-d541e564a38f",
+    "texto": "¿Qué director hizo 'El resplandor' (The Shining)?",
+    "categoria": "dfd5caa2-dc1c-4532-a4af-1fa53e6cf1a0",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "35fe6562-d43d-4133-bce5-4c0d23d042f1",
+    "texto": "¿Quién escribió 'Harry Potter y la piedra filosofal'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "3ae49d4f-9e09-4774-86bc-446c35dfb0a5",
+    "texto": "¿Qué autor escribió 'El Principito'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "fbb8b40f-ec7a-4642-a82d-0e8a8c1a6dea",
+    "texto": "¿Qué autor escribió 'Orgullo y prejuicio'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "56d612d2-91f7-413c-8d8f-e0948ac5e13a",
+    "texto": "¿Qué autor escribió 'La Odisea'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "02ee52bd-8931-4978-b47e-636a812f76b9",
+    "texto": "¿Quién escribió 'Rayuela'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "4f12136b-4403-4e72-bb11-4f6a28dbc3c9",
+    "texto": "¿Qué autor escribió '1984'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "04f88ae9-8231-44e8-8104-6ae003bff95f",
+    "texto": "¿En qué año se publicó 'Cien años de soledad'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "7e1d8438-ec5e-41ac-9961-37d4f03b0014",
+    "texto": "¿Qué autor escribió 'El nombre de la rosa'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "806c32d8-1abd-4bac-85da-f8b57ed89ef7",
+    "texto": "¿Qué poeta escribió 'Veinte poemas de amor y una canción desesperada'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "55b8bca1-d2ef-450f-b1ea-c6cbeafe425c",
+    "texto": "¿Qué autor escribió 'Ficciones'?",
+    "categoria": "02e7fb29-210b-4ff3-9d3e-ef897204f35e",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "dae60c03-cc57-4eee-ad26-683a16285aac",
+    "texto": "¿Cuántos aros tiene el símbolo olímpico?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "6bf733dd-c9d0-4dc7-95c6-d59220050f9a",
+    "texto": "¿En qué deporte se usa un bate y una pelota pequeña?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "4a8b41de-6efa-4f23-87d4-76b35cfde527",
+    "texto": "¿En qué deporte compite la NFL?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "fdf3138c-7438-4f95-b6e2-c8a19ee103c3",
+    "texto": "¿Cuántos minutos dura un tiempo en fútbol soccer profesional?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "1319d7fa-6432-4181-9c4d-78110cedfb83",
+    "texto": "¿En qué ciudad se jugaron los Juegos Olímpicos de 2016?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "0bb8efa4-baa5-43b7-b446-1be9169a6694",
+    "texto": "¿En qué superficie se juega el Abierto de Australia?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "954e56b9-5cf9-4b9b-9371-2ee30a8367ec",
+    "texto": "¿Cuántos jugadores por equipo hay en un partido de baloncesto en cancha?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "faf71a0e-1d5d-4941-b8c0-dfb67ab27b65",
+    "texto": "¿En qué año se celebró el primer Mundial de fútbol femenino?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "512ec770-239f-4d55-86fe-79ce021eca1a",
+    "texto": "¿Qué país ha ganado más Copas del Mundo masculinas?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "9c84a0b0-bca8-4829-8f8e-d275bf79cb73",
+    "texto": "¿En qué deporte destaca Simone Biles?",
+    "categoria": "7f07a80b-d177-4361-891c-06a0a62f6946",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "63af230f-9e0c-46c2-b8e4-3b4f66928b58",
+    "texto": "¿Quién pintó el techo de la Capilla Sixtina?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "8c768f89-5495-4e2e-bb3b-c00bd224040c",
+    "texto": "¿Qué artista cortó su propia oreja?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "facil",
+    "puntos": 100,
+    "isRevealed": false
+  },
+  {
+    "id": "10a86f99-79bf-4f20-b3aa-2302cdd2a61d",
+    "texto": "¿Qué movimiento artístico lideró Salvador Dalí?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "c2bb28d9-c550-4086-a6b4-6e3e59c67f6f",
+    "texto": "¿En qué ciudad se encuentra el Museo del Louvre?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "facil",
+    "puntos": 200,
+    "isRevealed": false
+  },
+  {
+    "id": "53fdf2c7-f3c2-488b-a66b-f726396631bc",
+    "texto": "¿Quién esculpió el David de mármol en Florencia?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "584ac864-f35f-4acd-a050-28ef1e7ffeb5",
+    "texto": "¿Qué artista mexicano pintó 'La columna rota'?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "media",
+    "puntos": 300,
+    "isRevealed": false
+  },
+  {
+    "id": "ba4e71f5-f563-4332-a0fe-6e12ef82aae8",
+    "texto": "¿Qué técnica usó Georges Seurat en 'Tarde de domingo en la isla de la Grande Jatte'?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "ed5bcb98-16cf-47a2-9f2c-425460b254ca",
+    "texto": "¿Qué artista creó la escultura 'El pensador'?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "dificil",
+    "puntos": 400,
+    "isRevealed": false
+  },
+  {
+    "id": "db651645-3cfd-4b59-b393-23f43f522927",
+    "texto": "¿Qué arquitecto diseñó la Casa de la Cascada?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
+  },
+  {
+    "id": "c347b604-1c8b-4bcc-8efe-19d532777995",
+    "texto": "¿Qué pintor neerlandés es famoso por 'El jardín de las delicias'?",
+    "categoria": "17af9685-dd6e-431e-a001-45efa63c2893",
+    "dificultad": "experta",
+    "puntos": 500,
+    "isRevealed": false
   }
 ]

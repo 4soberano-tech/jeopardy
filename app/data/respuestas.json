@@ -634,5 +634,1265 @@
     "preguntaId": "edb2c489-e7d6-409d-98c8-e5434e638d1d",
     "texto": "Augusto",
     "correcta": true
+  },
+  {
+    "id": "d7a6b22d-3e89-4945-91f3-224704d88036",
+    "preguntaId": "634ca7b8-1957-439d-a7d9-7ff3c6960821",
+    "texto": "1492",
+    "correcta": true
+  },
+  {
+    "id": "4b89422a-2a5e-4109-9d5f-27e439b59236",
+    "preguntaId": "634ca7b8-1957-439d-a7d9-7ff3c6960821",
+    "texto": "1521",
+    "correcta": false
+  },
+  {
+    "id": "f7958a50-5ffb-45c0-8282-f2b80d5cf570",
+    "preguntaId": "634ca7b8-1957-439d-a7d9-7ff3c6960821",
+    "texto": "1453",
+    "correcta": false
+  },
+  {
+    "id": "4bac2be5-3042-4590-bb8a-f65a641b7dc2",
+    "preguntaId": "884e089d-0177-4acd-bc96-6af8076f37c5",
+    "texto": "Guadalupe Victoria",
+    "correcta": true
+  },
+  {
+    "id": "f96b10fc-1384-4338-b0f9-f3af071be4d3",
+    "preguntaId": "884e089d-0177-4acd-bc96-6af8076f37c5",
+    "texto": "Benito Juárez",
+    "correcta": false
+  },
+  {
+    "id": "9987a144-7659-439f-959f-490956c143a1",
+    "preguntaId": "884e089d-0177-4acd-bc96-6af8076f37c5",
+    "texto": "Miguel Hidalgo",
+    "correcta": false
+  },
+  {
+    "id": "0eb23da3-04cd-4719-bc20-6b6de786e263",
+    "preguntaId": "1e20610e-462b-4694-a591-e08a303c0334",
+    "texto": "Imperio romano",
+    "correcta": true
+  },
+  {
+    "id": "f892b224-19ba-44bc-98a2-da8d579d15ac",
+    "preguntaId": "1e20610e-462b-4694-a591-e08a303c0334",
+    "texto": "Imperio griego",
+    "correcta": false
+  },
+  {
+    "id": "f4b028cd-0722-4a2c-b270-62af73c8409c",
+    "preguntaId": "1e20610e-462b-4694-a591-e08a303c0334",
+    "texto": "Imperio otomano",
+    "correcta": false
+  },
+  {
+    "id": "1fd282a4-83ef-4d90-9cbc-f615ad7d37f1",
+    "preguntaId": "0587f079-689b-455d-9ef8-a3f1f4f8bc50",
+    "texto": "Siglo XVIII",
+    "correcta": true
+  },
+  {
+    "id": "1698b39c-eaf9-49e1-badc-190f40eaf4be",
+    "preguntaId": "0587f079-689b-455d-9ef8-a3f1f4f8bc50",
+    "texto": "Siglo XVI",
+    "correcta": false
+  },
+  {
+    "id": "f26dc968-af8a-406b-ad02-b3dacf03f67c",
+    "preguntaId": "0587f079-689b-455d-9ef8-a3f1f4f8bc50",
+    "texto": "Siglo XIX",
+    "correcta": false
+  },
+  {
+    "id": "e74b2dcc-092c-4384-ac42-9b2132ecf50f",
+    "preguntaId": "c4f932f4-cdc3-4762-b3cd-baf6121d05e1",
+    "texto": "Tratado de Versalles",
+    "correcta": true
+  },
+  {
+    "id": "36d04f03-bcfd-4614-9b9f-fb94bd5cda80",
+    "preguntaId": "c4f932f4-cdc3-4762-b3cd-baf6121d05e1",
+    "texto": "Tratado de París",
+    "correcta": false
+  },
+  {
+    "id": "ac1b9d09-81bf-4e01-9a89-5f1699fdfb5e",
+    "preguntaId": "c4f932f4-cdc3-4762-b3cd-baf6121d05e1",
+    "texto": "Tratado de Tordesillas",
+    "correcta": false
+  },
+  {
+    "id": "e70ca370-cfb4-4e2d-adc3-f58109f808e6",
+    "preguntaId": "954df29d-19af-434e-9bd9-4389dda934ca",
+    "texto": "Mahatma Gandhi",
+    "correcta": true
+  },
+  {
+    "id": "aae0dad0-63d9-4b34-9b08-b1695d26dc2b",
+    "preguntaId": "954df29d-19af-434e-9bd9-4389dda934ca",
+    "texto": "Winston Churchill",
+    "correcta": false
+  },
+  {
+    "id": "f018de12-693e-4b10-90f5-9570b32379a2",
+    "preguntaId": "954df29d-19af-434e-9bd9-4389dda934ca",
+    "texto": "Simón Bolívar",
+    "correcta": false
+  },
+  {
+    "id": "579321a0-1546-440b-aabf-34f2bcdf6288",
+    "preguntaId": "6a90af89-6aad-4cd9-8bbe-2e1bded0e78d",
+    "texto": "Keops (Jufu)",
+    "correcta": true
+  },
+  {
+    "id": "7f1d10b3-9464-4a35-83ab-83bbdbc363f3",
+    "preguntaId": "6a90af89-6aad-4cd9-8bbe-2e1bded0e78d",
+    "texto": "Ramsés II",
+    "correcta": false
+  },
+  {
+    "id": "8f83a61f-06fe-4b8c-ae75-1439ecd5dac4",
+    "preguntaId": "6a90af89-6aad-4cd9-8bbe-2e1bded0e78d",
+    "texto": "Tutankamón",
+    "correcta": false
+  },
+  {
+    "id": "b831d568-8aaa-4d9c-bce2-efbfef924a6d",
+    "preguntaId": "1f5a07d4-b44a-4732-8a5c-c3ea7d7eab52",
+    "texto": "1812",
+    "correcta": true
+  },
+  {
+    "id": "d1b76f76-8bfe-4212-a434-b14ab6d5ec24",
+    "preguntaId": "1f5a07d4-b44a-4732-8a5c-c3ea7d7eab52",
+    "texto": "1808",
+    "correcta": false
+  },
+  {
+    "id": "1ccf019c-84ef-4391-88c8-a95f1bab85ee",
+    "preguntaId": "1f5a07d4-b44a-4732-8a5c-c3ea7d7eab52",
+    "texto": "1820",
+    "correcta": false
+  },
+  {
+    "id": "6c4fa42f-2672-4e34-a951-794aa747be7f",
+    "preguntaId": "d0a3349c-04d4-4c1a-9ef5-7dff78365a77",
+    "texto": "Batalla de Tours",
+    "correcta": true
+  },
+  {
+    "id": "d9dcb37f-d920-48ac-8f9a-800c8c8c3549",
+    "preguntaId": "d0a3349c-04d4-4c1a-9ef5-7dff78365a77",
+    "texto": "Batalla de Lepanto",
+    "correcta": false
+  },
+  {
+    "id": "8198d274-08e6-4c32-a7cd-d10efff637fa",
+    "preguntaId": "d0a3349c-04d4-4c1a-9ef5-7dff78365a77",
+    "texto": "Batalla de Actium",
+    "correcta": false
+  },
+  {
+    "id": "424bced6-8d6e-470b-acdd-9158fef3f5bb",
+    "preguntaId": "af4dced6-d608-41cc-9cc2-f5105f6a8507",
+    "texto": "Justiniano I",
+    "correcta": true
+  },
+  {
+    "id": "7e6329f2-d0ab-49d1-a39f-8887672beba4",
+    "preguntaId": "af4dced6-d608-41cc-9cc2-f5105f6a8507",
+    "texto": "Constantino I",
+    "correcta": false
+  },
+  {
+    "id": "b7009c0e-d8ea-4436-bb43-7c8d880487fa",
+    "preguntaId": "af4dced6-d608-41cc-9cc2-f5105f6a8507",
+    "texto": "Teodosio I",
+    "correcta": false
+  },
+  {
+    "id": "62ee7a3d-5b07-4383-95ed-b3ad39495703",
+    "preguntaId": "c859251f-3be1-4968-84aa-39306a281ded",
+    "texto": "Marte",
+    "correcta": true
+  },
+  {
+    "id": "3e09a46b-cbe2-4918-9736-1a2f441912de",
+    "preguntaId": "c859251f-3be1-4968-84aa-39306a281ded",
+    "texto": "Venus",
+    "correcta": false
+  },
+  {
+    "id": "69c2f39b-5226-4b0d-81b9-c5fc12b626b0",
+    "preguntaId": "c859251f-3be1-4968-84aa-39306a281ded",
+    "texto": "Júpiter",
+    "correcta": false
+  },
+  {
+    "id": "60ede264-8eb0-45e7-b7b3-f5e6faf17449",
+    "preguntaId": "f50321b5-f593-4a9d-9239-91c6a33d6f9a",
+    "texto": "H",
+    "correcta": true
+  },
+  {
+    "id": "cb228283-1423-4070-ae20-3ace2af30d0b",
+    "preguntaId": "f50321b5-f593-4a9d-9239-91c6a33d6f9a",
+    "texto": "He",
+    "correcta": false
+  },
+  {
+    "id": "dc15237c-4613-4b85-9f66-f430ef6269be",
+    "preguntaId": "f50321b5-f593-4a9d-9239-91c6a33d6f9a",
+    "texto": "Hg",
+    "correcta": false
+  },
+  {
+    "id": "0b073f78-c76c-4910-8fe8-011f971842b5",
+    "preguntaId": "4b488d6b-6769-4b3b-a43b-b27c2e2cc5b8",
+    "texto": "Dióxido de carbono",
+    "correcta": true
+  },
+  {
+    "id": "9868294d-bc6e-40a1-9503-cea2286d4de7",
+    "preguntaId": "4b488d6b-6769-4b3b-a43b-b27c2e2cc5b8",
+    "texto": "Oxígeno",
+    "correcta": false
+  },
+  {
+    "id": "9d168487-bdcd-4cf7-b804-4717e325c8ad",
+    "preguntaId": "4b488d6b-6769-4b3b-a43b-b27c2e2cc5b8",
+    "texto": "Nitrógeno",
+    "correcta": false
+  },
+  {
+    "id": "9dadf182-aafd-44f6-aaa6-c4c8a6e9c918",
+    "preguntaId": "4ba613d4-2164-4f85-80a2-18a722c9bf23",
+    "texto": "Cerebro",
+    "correcta": true
+  },
+  {
+    "id": "98d11a93-44a4-4953-b552-48202b3eb104",
+    "preguntaId": "4ba613d4-2164-4f85-80a2-18a722c9bf23",
+    "texto": "Corazón",
+    "correcta": false
+  },
+  {
+    "id": "0d810803-82cc-4a03-8034-bcbbea543943",
+    "preguntaId": "4ba613d4-2164-4f85-80a2-18a722c9bf23",
+    "texto": "Hígado",
+    "correcta": false
+  },
+  {
+    "id": "bfd23b16-f278-4b79-83c0-6cd0548b31e6",
+    "preguntaId": "958695e8-dffc-49bb-85ae-ec13e9e15d19",
+    "texto": "Gravedad",
+    "correcta": true
+  },
+  {
+    "id": "a05445ee-7d74-4b3a-8bfb-ca736ec7d196",
+    "preguntaId": "958695e8-dffc-49bb-85ae-ec13e9e15d19",
+    "texto": "Magnetismo",
+    "correcta": false
+  },
+  {
+    "id": "136f9fd2-757c-43e1-a05c-2afe9c21186f",
+    "preguntaId": "958695e8-dffc-49bb-85ae-ec13e9e15d19",
+    "texto": "Fricción",
+    "correcta": false
+  },
+  {
+    "id": "70e51b3e-5821-4d9f-bd99-a4bb66ce23c2",
+    "preguntaId": "031cac8e-6885-41c6-8d8f-d50b279436d6",
+    "texto": "Julio",
+    "correcta": true
+  },
+  {
+    "id": "76b050a3-5e55-4cc3-b091-a987ad39eb98",
+    "preguntaId": "031cac8e-6885-41c6-8d8f-d50b279436d6",
+    "texto": "Vatio",
+    "correcta": false
+  },
+  {
+    "id": "eaa89e88-c2d3-44f0-a670-1a2963784d5d",
+    "preguntaId": "031cac8e-6885-41c6-8d8f-d50b279436d6",
+    "texto": "Pascal",
+    "correcta": false
+  },
+  {
+    "id": "2773c66e-4df9-495f-b387-182cef83f0fb",
+    "preguntaId": "6b05b644-4d08-4fe1-a93f-287ae38f46d5",
+    "texto": "Oro",
+    "correcta": true
+  },
+  {
+    "id": "e58f39c3-5f97-48cc-b666-06dfc3e411d6",
+    "preguntaId": "6b05b644-4d08-4fe1-a93f-287ae38f46d5",
+    "texto": "Plata",
+    "correcta": false
+  },
+  {
+    "id": "c77c1b4e-85a7-448b-8c0e-8ca1e9ad7c02",
+    "preguntaId": "6b05b644-4d08-4fe1-a93f-287ae38f46d5",
+    "texto": "Aluminio",
+    "correcta": false
+  },
+  {
+    "id": "37caef8c-a136-40ca-8eb6-71445c38e5c8",
+    "preguntaId": "db64b726-c560-4652-bfc5-7691c36ef99d",
+    "texto": "Albert Einstein",
+    "correcta": true
+  },
+  {
+    "id": "d590203f-6edf-45b5-873f-f54e0335df0b",
+    "preguntaId": "db64b726-c560-4652-bfc5-7691c36ef99d",
+    "texto": "Isaac Newton",
+    "correcta": false
+  },
+  {
+    "id": "6bc30dc6-6a3f-481f-883c-1aabf539ab03",
+    "preguntaId": "db64b726-c560-4652-bfc5-7691c36ef99d",
+    "texto": "Niels Bohr",
+    "correcta": false
+  },
+  {
+    "id": "09bafe2f-6f41-49f1-bd2e-2a64ae6c9b9a",
+    "preguntaId": "731c833f-e05e-4ab1-aa16-d60e00bb0454",
+    "texto": "Protón",
+    "correcta": true
+  },
+  {
+    "id": "440f329c-7365-4149-b06d-45c258363862",
+    "preguntaId": "731c833f-e05e-4ab1-aa16-d60e00bb0454",
+    "texto": "Neutrón",
+    "correcta": false
+  },
+  {
+    "id": "9e745dd9-7714-4171-939a-b7a19f29c7c7",
+    "preguntaId": "731c833f-e05e-4ab1-aa16-d60e00bb0454",
+    "texto": "Electrón",
+    "correcta": false
+  },
+  {
+    "id": "b877fa67-8d9b-4baa-b90d-0935c5dae420",
+    "preguntaId": "18850345-447e-4bb7-bd58-30f1df9d8f6f",
+    "texto": "Fusión nuclear",
+    "correcta": true
+  },
+  {
+    "id": "11e7dc49-0f62-46fe-ab1b-5dc44d29644d",
+    "preguntaId": "18850345-447e-4bb7-bd58-30f1df9d8f6f",
+    "texto": "Fisión nuclear",
+    "correcta": false
+  },
+  {
+    "id": "b9c56ed6-f570-494c-834e-bd6d340baa0d",
+    "preguntaId": "18850345-447e-4bb7-bd58-30f1df9d8f6f",
+    "texto": "Combustión",
+    "correcta": false
+  },
+  {
+    "id": "40d48205-c00f-4fb1-92fe-90c8b97ef75c",
+    "preguntaId": "7d46f580-a906-4fa6-9bef-c0a67d3fd252",
+    "texto": "París",
+    "correcta": true
+  },
+  {
+    "id": "ab77e9c0-b5b9-44f2-97ee-4efa712818b7",
+    "preguntaId": "7d46f580-a906-4fa6-9bef-c0a67d3fd252",
+    "texto": "Londres",
+    "correcta": false
+  },
+  {
+    "id": "481d387f-f7f0-45c0-8e71-1d5d67a9325a",
+    "preguntaId": "7d46f580-a906-4fa6-9bef-c0a67d3fd252",
+    "texto": "Madrid",
+    "correcta": false
+  },
+  {
+    "id": "021097b0-dfed-4b2f-8dae-bcdfab73ae8a",
+    "preguntaId": "05cd771d-7dc3-4c6e-9925-b024ecbdccae",
+    "texto": "América del Sur",
+    "correcta": true
+  },
+  {
+    "id": "16da2680-838f-42cf-8365-1bbc19055de9",
+    "preguntaId": "05cd771d-7dc3-4c6e-9925-b024ecbdccae",
+    "texto": "África",
+    "correcta": false
+  },
+  {
+    "id": "13ae16f1-2036-4a7b-80db-0cca8c8e8cf7",
+    "preguntaId": "05cd771d-7dc3-4c6e-9925-b024ecbdccae",
+    "texto": "Europa",
+    "correcta": false
+  },
+  {
+    "id": "79262f07-85a5-45a2-967e-b938d177ecf5",
+    "preguntaId": "51396e34-b9e5-4571-a1b7-d5a740a96d43",
+    "texto": "Pacífico",
+    "correcta": true
+  },
+  {
+    "id": "b6ef7b2a-a067-4d89-ab59-1add31ebb618",
+    "preguntaId": "51396e34-b9e5-4571-a1b7-d5a740a96d43",
+    "texto": "Atlántico",
+    "correcta": false
+  },
+  {
+    "id": "069d175c-038b-4cba-ade8-420516067221",
+    "preguntaId": "51396e34-b9e5-4571-a1b7-d5a740a96d43",
+    "texto": "Índico",
+    "correcta": false
+  },
+  {
+    "id": "25d90dab-d5d9-417d-b4ea-aaa231f267d9",
+    "preguntaId": "96582374-da7e-41f9-b173-de75386fa0cb",
+    "texto": "Japón",
+    "correcta": true
+  },
+  {
+    "id": "c5664446-77ff-437f-9306-d8bf28844690",
+    "preguntaId": "96582374-da7e-41f9-b173-de75386fa0cb",
+    "texto": "China",
+    "correcta": false
+  },
+  {
+    "id": "1a0c869f-a248-4cb5-825b-8e153863e6b4",
+    "preguntaId": "96582374-da7e-41f9-b173-de75386fa0cb",
+    "texto": "Corea del Sur",
+    "correcta": false
+  },
+  {
+    "id": "1d200f8a-1238-4147-8f79-4c8e1eb94eac",
+    "preguntaId": "39c4af3b-b475-48f2-802a-69e69d9e08ef",
+    "texto": "Canberra",
+    "correcta": true
+  },
+  {
+    "id": "cf6a6ad0-ec25-4481-adf8-c4ba153f53c1",
+    "preguntaId": "39c4af3b-b475-48f2-802a-69e69d9e08ef",
+    "texto": "Sídney",
+    "correcta": false
+  },
+  {
+    "id": "17929bab-4dc3-444a-8080-2c46155befeb",
+    "preguntaId": "39c4af3b-b475-48f2-802a-69e69d9e08ef",
+    "texto": "Melbourne",
+    "correcta": false
+  },
+  {
+    "id": "9bc4cf50-bc6e-4374-bdc2-3db8686d0763",
+    "preguntaId": "06ef03da-5634-4ce1-a411-353581bee708",
+    "texto": "Sahara",
+    "correcta": true
+  },
+  {
+    "id": "169c6d0f-6138-4580-b566-9a0727fa6108",
+    "preguntaId": "06ef03da-5634-4ce1-a411-353581bee708",
+    "texto": "Atacama",
+    "correcta": false
+  },
+  {
+    "id": "c74f432e-abd0-4f9a-bd77-effa4a1f05fa",
+    "preguntaId": "06ef03da-5634-4ce1-a411-353581bee708",
+    "texto": "Gobi",
+    "correcta": false
+  },
+  {
+    "id": "1ca424e9-e201-4fe0-8f78-5d3b7cc74f92",
+    "preguntaId": "705f1f22-5315-4e2c-9c05-c015007023c3",
+    "texto": "Canal de Suez",
+    "correcta": true
+  },
+  {
+    "id": "c48a1539-1438-4fc5-9902-36d48f5213fb",
+    "preguntaId": "705f1f22-5315-4e2c-9c05-c015007023c3",
+    "texto": "Canal de Panamá",
+    "correcta": false
+  },
+  {
+    "id": "34dc6f40-a8c1-4730-b719-0aa3abe0b304",
+    "preguntaId": "705f1f22-5315-4e2c-9c05-c015007023c3",
+    "texto": "Canal de Kiel",
+    "correcta": false
+  },
+  {
+    "id": "f2717b8a-323c-4af3-81ac-7c88e181cb0f",
+    "preguntaId": "e83c67ab-fcda-44c0-81a1-d82bbd395051",
+    "texto": "Oslo",
+    "correcta": true
+  },
+  {
+    "id": "c017c735-76bf-464e-89f7-fb1266392b3c",
+    "preguntaId": "e83c67ab-fcda-44c0-81a1-d82bbd395051",
+    "texto": "Estocolmo",
+    "correcta": false
+  },
+  {
+    "id": "759cde25-2a9c-4657-b869-3e116509647b",
+    "preguntaId": "e83c67ab-fcda-44c0-81a1-d82bbd395051",
+    "texto": "Helsinki",
+    "correcta": false
+  },
+  {
+    "id": "1a28346e-e616-4181-be56-7f3e57e77163",
+    "preguntaId": "fc67924e-ee49-4c48-8c2f-02fe843eb087",
+    "texto": "Estrecho de Mesina",
+    "correcta": true
+  },
+  {
+    "id": "6548353a-a58b-4cac-a04a-5f3faf4a76d6",
+    "preguntaId": "fc67924e-ee49-4c48-8c2f-02fe843eb087",
+    "texto": "Estrecho de Gibraltar",
+    "correcta": false
+  },
+  {
+    "id": "baacbc4a-dd6d-403c-8fc7-8f7d346d6c55",
+    "preguntaId": "fc67924e-ee49-4c48-8c2f-02fe843eb087",
+    "texto": "Bósforo",
+    "correcta": false
+  },
+  {
+    "id": "e4b5c9fc-cd38-4b43-9af6-4b1861937d36",
+    "preguntaId": "ef35abcb-a012-4b81-9957-4c0a113e8f10",
+    "texto": "Nigeria",
+    "correcta": true
+  },
+  {
+    "id": "c3d5dbaa-9a83-4a82-b256-4703fe2140ad",
+    "preguntaId": "ef35abcb-a012-4b81-9957-4c0a113e8f10",
+    "texto": "Kenia",
+    "correcta": false
+  },
+  {
+    "id": "7c8e5f5b-8684-45e6-8a3b-e66adb728d60",
+    "preguntaId": "ef35abcb-a012-4b81-9957-4c0a113e8f10",
+    "texto": "Ghana",
+    "correcta": false
+  },
+  {
+    "id": "523a8af9-e1f5-4cc1-ba53-51a25090568d",
+    "preguntaId": "34a5b063-311e-4787-b958-edb9e6102007",
+    "texto": "Harry Potter",
+    "correcta": true
+  },
+  {
+    "id": "d74b8462-dbea-494e-ada8-88c820cdff38",
+    "preguntaId": "34a5b063-311e-4787-b958-edb9e6102007",
+    "texto": "Percy Jackson",
+    "correcta": false
+  },
+  {
+    "id": "3e225a7d-ae4f-4ac8-a997-678d972880f7",
+    "preguntaId": "34a5b063-311e-4787-b958-edb9e6102007",
+    "texto": "Frodo Bolsón",
+    "correcta": false
+  },
+  {
+    "id": "560182b7-5769-4a8c-ac89-9372beef7521",
+    "preguntaId": "c6b23840-210b-4bf5-ab79-d546dc67e602",
+    "texto": "Capitán América",
+    "correcta": true
+  },
+  {
+    "id": "10d2e5ca-094a-470a-ae8d-d115d934cec5",
+    "preguntaId": "c6b23840-210b-4bf5-ab79-d546dc67e602",
+    "texto": "Batman",
+    "correcta": false
+  },
+  {
+    "id": "0ccd3802-e41b-45a7-bf07-452f71513241",
+    "preguntaId": "c6b23840-210b-4bf5-ab79-d546dc67e602",
+    "texto": "Superman",
+    "correcta": false
+  },
+  {
+    "id": "7ee0309b-b931-41e2-a0b9-3a3248494d7f",
+    "preguntaId": "6038b7b0-0045-4313-9f33-cc358c56a140",
+    "texto": "Breaking Bad",
+    "correcta": true
+  },
+  {
+    "id": "3d5794e4-34df-440a-b887-01ae7707fc08",
+    "preguntaId": "6038b7b0-0045-4313-9f33-cc358c56a140",
+    "texto": "The Office",
+    "correcta": false
+  },
+  {
+    "id": "8be58792-006e-442c-aad3-4f4914084d6f",
+    "preguntaId": "6038b7b0-0045-4313-9f33-cc358c56a140",
+    "texto": "Friends",
+    "correcta": false
+  },
+  {
+    "id": "dfd96b18-dc0a-49fa-b4ab-54f8f3ef86a3",
+    "preguntaId": "c9aa0a73-6166-4420-aa7c-e6c756c007c8",
+    "texto": "Taylor Swift",
+    "correcta": true
+  },
+  {
+    "id": "cf0160af-6f63-459b-8be8-4b95ce00e0f7",
+    "preguntaId": "c9aa0a73-6166-4420-aa7c-e6c756c007c8",
+    "texto": "Adele",
+    "correcta": false
+  },
+  {
+    "id": "25bdc65d-5585-4ced-b35c-57094b5a919f",
+    "preguntaId": "c9aa0a73-6166-4420-aa7c-e6c756c007c8",
+    "texto": "Beyoncé",
+    "correcta": false
+  },
+  {
+    "id": "2876b78e-1d73-4404-880b-1af9e6cff249",
+    "preguntaId": "6aec82bd-5db8-4260-83d6-15bc1f88a5a9",
+    "texto": "Intensamente (Inside Out)",
+    "correcta": true
+  },
+  {
+    "id": "f0d19b70-0062-4310-8393-398cd0b361da",
+    "preguntaId": "6aec82bd-5db8-4260-83d6-15bc1f88a5a9",
+    "texto": "Coco",
+    "correcta": false
+  },
+  {
+    "id": "4ddd62b0-9960-45f7-aad0-806d4f22e43f",
+    "preguntaId": "6aec82bd-5db8-4260-83d6-15bc1f88a5a9",
+    "texto": "Up",
+    "correcta": false
+  },
+  {
+    "id": "c0f1a777-d643-438b-9ad9-453f06fbb6fb",
+    "preguntaId": "099e2c86-6256-4414-8b94-f36c4a468ca0",
+    "texto": "BTS",
+    "correcta": true
+  },
+  {
+    "id": "ce93bf21-880c-4199-ac36-53fe850144f9",
+    "preguntaId": "099e2c86-6256-4414-8b94-f36c4a468ca0",
+    "texto": "BLACKPINK",
+    "correcta": false
+  },
+  {
+    "id": "4ffae5fb-2aef-4494-b7a8-2c5ed1154f13",
+    "preguntaId": "099e2c86-6256-4414-8b94-f36c4a468ca0",
+    "texto": "EXO",
+    "correcta": false
+  },
+  {
+    "id": "0b9fa8dd-c227-4b2f-85da-9a3b0b11f358",
+    "preguntaId": "ad5f1971-9840-4597-92ee-0373cf6dbfbe",
+    "texto": "Leonardo DiCaprio",
+    "correcta": true
+  },
+  {
+    "id": "0283322e-5aed-4f5e-85a5-924f0d9c40c2",
+    "preguntaId": "ad5f1971-9840-4597-92ee-0373cf6dbfbe",
+    "texto": "Brad Pitt",
+    "correcta": false
+  },
+  {
+    "id": "7e99cf9a-6bbc-43c4-acb1-42adfeae7a2d",
+    "preguntaId": "ad5f1971-9840-4597-92ee-0373cf6dbfbe",
+    "texto": "Tom Cruise",
+    "correcta": false
+  },
+  {
+    "id": "ba97f930-8333-4190-9059-f8b702ba4722",
+    "preguntaId": "73579250-4e39-41dc-a8f8-aeedeaf46c38",
+    "texto": "Stranger Things",
+    "correcta": true
+  },
+  {
+    "id": "47446aba-b356-4179-abb9-15ec785f64e4",
+    "preguntaId": "73579250-4e39-41dc-a8f8-aeedeaf46c38",
+    "texto": "Dark",
+    "correcta": false
+  },
+  {
+    "id": "c941418f-0848-4a49-884d-2255c4766b10",
+    "preguntaId": "73579250-4e39-41dc-a8f8-aeedeaf46c38",
+    "texto": "Wednesday",
+    "correcta": false
+  },
+  {
+    "id": "1f7842d5-212b-4f92-8749-ae769ebfcee8",
+    "preguntaId": "e4f10f95-00bd-413c-960c-bda8f6ff09e4",
+    "texto": "Sgt. Pepper's Lonely Hearts Club Band",
+    "correcta": true
+  },
+  {
+    "id": "880f0e4a-05e1-4abc-9652-59d39a99c811",
+    "preguntaId": "e4f10f95-00bd-413c-960c-bda8f6ff09e4",
+    "texto": "Abbey Road",
+    "correcta": false
+  },
+  {
+    "id": "ed52cd0b-ce93-4ea4-9e18-a237fd4c3579",
+    "preguntaId": "e4f10f95-00bd-413c-960c-bda8f6ff09e4",
+    "texto": "Revolver",
+    "correcta": false
+  },
+  {
+    "id": "8e372fbc-248c-4b61-9a2d-1d5b80c5abff",
+    "preguntaId": "834daa78-a6a7-4f02-8a5d-d541e564a38f",
+    "texto": "Stanley Kubrick",
+    "correcta": true
+  },
+  {
+    "id": "da2b58fc-dbbb-4055-b685-7d65864ba136",
+    "preguntaId": "834daa78-a6a7-4f02-8a5d-d541e564a38f",
+    "texto": "Alfred Hitchcock",
+    "correcta": false
+  },
+  {
+    "id": "96c8250e-7bbc-4525-b03c-58d23b497369",
+    "preguntaId": "834daa78-a6a7-4f02-8a5d-d541e564a38f",
+    "texto": "Steven Spielberg",
+    "correcta": false
+  },
+  {
+    "id": "58a50381-de7f-4cc1-b07d-abcdf70619ab",
+    "preguntaId": "35fe6562-d43d-4133-bce5-4c0d23d042f1",
+    "texto": "J.K. Rowling",
+    "correcta": true
+  },
+  {
+    "id": "ed19fbab-187f-4267-9c98-f5a1137e142d",
+    "preguntaId": "35fe6562-d43d-4133-bce5-4c0d23d042f1",
+    "texto": "J.R.R. Tolkien",
+    "correcta": false
+  },
+  {
+    "id": "ea86a413-9593-4236-b860-9ab360f52546",
+    "preguntaId": "35fe6562-d43d-4133-bce5-4c0d23d042f1",
+    "texto": "C.S. Lewis",
+    "correcta": false
+  },
+  {
+    "id": "7c33091c-bc19-405b-ab7d-6fb83e50e111",
+    "preguntaId": "3ae49d4f-9e09-4774-86bc-446c35dfb0a5",
+    "texto": "Antoine de Saint-Exupéry",
+    "correcta": true
+  },
+  {
+    "id": "161ce5cd-c323-47f2-9e48-6c0f0784cad1",
+    "preguntaId": "3ae49d4f-9e09-4774-86bc-446c35dfb0a5",
+    "texto": "Hans Christian Andersen",
+    "correcta": false
+  },
+  {
+    "id": "cc72ad94-56c1-4dcc-a7d2-1e69e7d510a1",
+    "preguntaId": "3ae49d4f-9e09-4774-86bc-446c35dfb0a5",
+    "texto": "Lewis Carroll",
+    "correcta": false
+  },
+  {
+    "id": "d0757e03-71af-4705-9c2d-fccb49980662",
+    "preguntaId": "fbb8b40f-ec7a-4642-a82d-0e8a8c1a6dea",
+    "texto": "Jane Austen",
+    "correcta": true
+  },
+  {
+    "id": "a25c54a3-5c2c-4ae3-aa1e-eb234bc90890",
+    "preguntaId": "fbb8b40f-ec7a-4642-a82d-0e8a8c1a6dea",
+    "texto": "Charlotte Brontë",
+    "correcta": false
+  },
+  {
+    "id": "061656c1-ae75-45f2-b432-4c08aafedce5",
+    "preguntaId": "fbb8b40f-ec7a-4642-a82d-0e8a8c1a6dea",
+    "texto": "Emily Dickinson",
+    "correcta": false
+  },
+  {
+    "id": "22e16448-74bd-4399-868b-e2140d685b99",
+    "preguntaId": "56d612d2-91f7-413c-8d8f-e0948ac5e13a",
+    "texto": "Homero",
+    "correcta": true
+  },
+  {
+    "id": "1fa76e37-7c2b-4837-b1c3-dc786b87b53b",
+    "preguntaId": "56d612d2-91f7-413c-8d8f-e0948ac5e13a",
+    "texto": "Virgilio",
+    "correcta": false
+  },
+  {
+    "id": "053c52d3-eacd-4c46-8f3f-7a3b1139e3b0",
+    "preguntaId": "56d612d2-91f7-413c-8d8f-e0948ac5e13a",
+    "texto": "Sócrates",
+    "correcta": false
+  },
+  {
+    "id": "b8b42644-8ba4-4059-9b90-1be67b9ead2f",
+    "preguntaId": "02ee52bd-8931-4978-b47e-636a812f76b9",
+    "texto": "Julio Cortázar",
+    "correcta": true
+  },
+  {
+    "id": "79a1d3e5-6352-4965-83bb-b3d10be28936",
+    "preguntaId": "02ee52bd-8931-4978-b47e-636a812f76b9",
+    "texto": "Jorge Luis Borges",
+    "correcta": false
+  },
+  {
+    "id": "dc08ae51-0ff3-4523-9ba3-f1770b8f4377",
+    "preguntaId": "02ee52bd-8931-4978-b47e-636a812f76b9",
+    "texto": "Mario Vargas Llosa",
+    "correcta": false
+  },
+  {
+    "id": "973a33ef-8446-4de9-88a4-593b316a05d8",
+    "preguntaId": "4f12136b-4403-4e72-bb11-4f6a28dbc3c9",
+    "texto": "George Orwell",
+    "correcta": true
+  },
+  {
+    "id": "14775be1-36fb-406e-9957-15f91bea039e",
+    "preguntaId": "4f12136b-4403-4e72-bb11-4f6a28dbc3c9",
+    "texto": "Aldous Huxley",
+    "correcta": false
+  },
+  {
+    "id": "4b839ae1-7ebd-4a6b-8f3e-130cae9d9a48",
+    "preguntaId": "4f12136b-4403-4e72-bb11-4f6a28dbc3c9",
+    "texto": "Franz Kafka",
+    "correcta": false
+  },
+  {
+    "id": "d2d3ef3a-2176-4484-ae8a-4cf014232942",
+    "preguntaId": "04f88ae9-8231-44e8-8104-6ae003bff95f",
+    "texto": "1967",
+    "correcta": true
+  },
+  {
+    "id": "329e9524-e022-4ebe-9c59-c31f2b1b479d",
+    "preguntaId": "04f88ae9-8231-44e8-8104-6ae003bff95f",
+    "texto": "1955",
+    "correcta": false
+  },
+  {
+    "id": "a2fc40fe-69d8-46f8-beb7-1ae10f19074e",
+    "preguntaId": "04f88ae9-8231-44e8-8104-6ae003bff95f",
+    "texto": "1975",
+    "correcta": false
+  },
+  {
+    "id": "c27e065d-d1af-400d-b3c4-6b216af6b1ef",
+    "preguntaId": "7e1d8438-ec5e-41ac-9961-37d4f03b0014",
+    "texto": "Umberto Eco",
+    "correcta": true
+  },
+  {
+    "id": "0c3778f1-b016-4e6b-892d-a8954b89469d",
+    "preguntaId": "7e1d8438-ec5e-41ac-9961-37d4f03b0014",
+    "texto": "Italo Calvino",
+    "correcta": false
+  },
+  {
+    "id": "1f9d51a0-790f-4c6a-bc22-cfda3bd0bc72",
+    "preguntaId": "7e1d8438-ec5e-41ac-9961-37d4f03b0014",
+    "texto": "Dante Alighieri",
+    "correcta": false
+  },
+  {
+    "id": "bb807a94-7ad7-45ba-94d8-c47b8f060794",
+    "preguntaId": "806c32d8-1abd-4bac-85da-f8b57ed89ef7",
+    "texto": "Pablo Neruda",
+    "correcta": true
+  },
+  {
+    "id": "405d4ba0-5821-478b-b632-7cc0f91f2321",
+    "preguntaId": "806c32d8-1abd-4bac-85da-f8b57ed89ef7",
+    "texto": "Octavio Paz",
+    "correcta": false
+  },
+  {
+    "id": "c9bfcf3a-33a3-4036-8e3e-2489ec4bdb99",
+    "preguntaId": "806c32d8-1abd-4bac-85da-f8b57ed89ef7",
+    "texto": "Federico García Lorca",
+    "correcta": false
+  },
+  {
+    "id": "827fab5f-aca4-4d65-93b1-d0a551133ea3",
+    "preguntaId": "55b8bca1-d2ef-450f-b1ea-c6cbeafe425c",
+    "texto": "Jorge Luis Borges",
+    "correcta": true
+  },
+  {
+    "id": "95b85b81-b19e-4549-8b43-b6c5f506a025",
+    "preguntaId": "55b8bca1-d2ef-450f-b1ea-c6cbeafe425c",
+    "texto": "Julio Cortázar",
+    "correcta": false
+  },
+  {
+    "id": "0a75628e-7430-441d-9f2c-51340bedcdd0",
+    "preguntaId": "55b8bca1-d2ef-450f-b1ea-c6cbeafe425c",
+    "texto": "Gabriel García Márquez",
+    "correcta": false
+  },
+  {
+    "id": "38abb21d-4f43-4d56-89db-d3266c4c30e1",
+    "preguntaId": "dae60c03-cc57-4eee-ad26-683a16285aac",
+    "texto": "5",
+    "correcta": true
+  },
+  {
+    "id": "78c77424-35f2-417b-9bcf-e9dbc2d3ddaf",
+    "preguntaId": "dae60c03-cc57-4eee-ad26-683a16285aac",
+    "texto": "4",
+    "correcta": false
+  },
+  {
+    "id": "0764632c-ad56-4d0a-8473-cdd43c3f07e4",
+    "preguntaId": "dae60c03-cc57-4eee-ad26-683a16285aac",
+    "texto": "6",
+    "correcta": false
+  },
+  {
+    "id": "245b1eb5-c96f-425d-a12a-e29f25a91394",
+    "preguntaId": "6bf733dd-c9d0-4dc7-95c6-d59220050f9a",
+    "texto": "Béisbol",
+    "correcta": true
+  },
+  {
+    "id": "0f716f39-dddd-4352-81ca-7f0a9c539f37",
+    "preguntaId": "6bf733dd-c9d0-4dc7-95c6-d59220050f9a",
+    "texto": "Golf",
+    "correcta": false
+  },
+  {
+    "id": "70362618-a821-4f22-968f-ed953e03bf7e",
+    "preguntaId": "6bf733dd-c9d0-4dc7-95c6-d59220050f9a",
+    "texto": "Tenis",
+    "correcta": false
+  },
+  {
+    "id": "27514800-2efe-4504-907e-6d1bb16c3507",
+    "preguntaId": "4a8b41de-6efa-4f23-87d4-76b35cfde527",
+    "texto": "Fútbol americano",
+    "correcta": true
+  },
+  {
+    "id": "4244563a-c55b-4323-81c7-72ff7bdc5143",
+    "preguntaId": "4a8b41de-6efa-4f23-87d4-76b35cfde527",
+    "texto": "Baloncesto",
+    "correcta": false
+  },
+  {
+    "id": "1e477ebc-11a1-4ce8-a48f-d0fe46827fa7",
+    "preguntaId": "4a8b41de-6efa-4f23-87d4-76b35cfde527",
+    "texto": "Hockey",
+    "correcta": false
+  },
+  {
+    "id": "88f41968-c906-4057-b21f-2173d9e99fd5",
+    "preguntaId": "fdf3138c-7438-4f95-b6e2-c8a19ee103c3",
+    "texto": "45",
+    "correcta": true
+  },
+  {
+    "id": "042b0156-073a-4054-b6ba-5e3595b944c9",
+    "preguntaId": "fdf3138c-7438-4f95-b6e2-c8a19ee103c3",
+    "texto": "30",
+    "correcta": false
+  },
+  {
+    "id": "e71288e7-731a-47d2-955e-ae2c66b62da1",
+    "preguntaId": "fdf3138c-7438-4f95-b6e2-c8a19ee103c3",
+    "texto": "60",
+    "correcta": false
+  },
+  {
+    "id": "bf9e3521-d00f-458c-ab19-a9d44551134f",
+    "preguntaId": "1319d7fa-6432-4181-9c4d-78110cedfb83",
+    "texto": "Río de Janeiro",
+    "correcta": true
+  },
+  {
+    "id": "de720025-96e4-4b80-8a3f-fd22249c2f8a",
+    "preguntaId": "1319d7fa-6432-4181-9c4d-78110cedfb83",
+    "texto": "Londres",
+    "correcta": false
+  },
+  {
+    "id": "fc04e928-77a7-440c-8f3e-51984fc5d3ef",
+    "preguntaId": "1319d7fa-6432-4181-9c4d-78110cedfb83",
+    "texto": "Tokio",
+    "correcta": false
+  },
+  {
+    "id": "964981da-b0ce-4124-ab01-4b3e2ef749ac",
+    "preguntaId": "0bb8efa4-baa5-43b7-b446-1be9169a6694",
+    "texto": "Dura",
+    "correcta": true
+  },
+  {
+    "id": "9ed00002-5dd2-44ec-bc95-6a9eb2d693ee",
+    "preguntaId": "0bb8efa4-baa5-43b7-b446-1be9169a6694",
+    "texto": "Césped",
+    "correcta": false
+  },
+  {
+    "id": "1b0ded1a-1a22-4df8-9955-6f62921ab190",
+    "preguntaId": "0bb8efa4-baa5-43b7-b446-1be9169a6694",
+    "texto": "Arcilla",
+    "correcta": false
+  },
+  {
+    "id": "97ad30a0-a8d1-48b4-888b-c10e0efb9486",
+    "preguntaId": "954e56b9-5cf9-4b9b-9371-2ee30a8367ec",
+    "texto": "5",
+    "correcta": true
+  },
+  {
+    "id": "70fa6faa-c46f-4d4c-8d01-2bb480e78e88",
+    "preguntaId": "954e56b9-5cf9-4b9b-9371-2ee30a8367ec",
+    "texto": "6",
+    "correcta": false
+  },
+  {
+    "id": "eebbd792-c2b2-402b-89da-c0881c28823b",
+    "preguntaId": "954e56b9-5cf9-4b9b-9371-2ee30a8367ec",
+    "texto": "7",
+    "correcta": false
+  },
+  {
+    "id": "23bf3baa-4036-4988-ad95-735590faf1dd",
+    "preguntaId": "faf71a0e-1d5d-4941-b8c0-dfb67ab27b65",
+    "texto": "1991",
+    "correcta": true
+  },
+  {
+    "id": "202fc5de-bdc6-456e-a295-58146f40e3e0",
+    "preguntaId": "faf71a0e-1d5d-4941-b8c0-dfb67ab27b65",
+    "texto": "1987",
+    "correcta": false
+  },
+  {
+    "id": "080722d5-d6a2-4e57-8214-d2086a17fa4d",
+    "preguntaId": "faf71a0e-1d5d-4941-b8c0-dfb67ab27b65",
+    "texto": "1995",
+    "correcta": false
+  },
+  {
+    "id": "138bb03c-755a-4bf5-8fcb-3c0b5bc142b4",
+    "preguntaId": "512ec770-239f-4d55-86fe-79ce021eca1a",
+    "texto": "Brasil",
+    "correcta": true
+  },
+  {
+    "id": "83692309-ed87-4ffa-90ce-f351cd56e376",
+    "preguntaId": "512ec770-239f-4d55-86fe-79ce021eca1a",
+    "texto": "Alemania",
+    "correcta": false
+  },
+  {
+    "id": "237166aa-8891-4578-839f-24de27249589",
+    "preguntaId": "512ec770-239f-4d55-86fe-79ce021eca1a",
+    "texto": "Italia",
+    "correcta": false
+  },
+  {
+    "id": "8a202650-0622-423b-8cf1-cad8d8ea11e9",
+    "preguntaId": "9c84a0b0-bca8-4829-8f8e-d275bf79cb73",
+    "texto": "Gimnasia artística",
+    "correcta": true
+  },
+  {
+    "id": "0e735673-1b65-4925-8c8c-4f2d243f11d9",
+    "preguntaId": "9c84a0b0-bca8-4829-8f8e-d275bf79cb73",
+    "texto": "Natación",
+    "correcta": false
+  },
+  {
+    "id": "1c44c0cd-4f48-4cd8-a12b-67e7b643430e",
+    "preguntaId": "9c84a0b0-bca8-4829-8f8e-d275bf79cb73",
+    "texto": "Atletismo",
+    "correcta": false
+  },
+  {
+    "id": "70e7d952-68f1-4c93-a2a5-8613c7e1bb90",
+    "preguntaId": "63af230f-9e0c-46c2-b8e4-3b4f66928b58",
+    "texto": "Miguel Ángel",
+    "correcta": true
+  },
+  {
+    "id": "e05520dd-832d-4a6a-9614-fa4bdae89c89",
+    "preguntaId": "63af230f-9e0c-46c2-b8e4-3b4f66928b58",
+    "texto": "Rafael",
+    "correcta": false
+  },
+  {
+    "id": "187d9cdb-d052-4970-9776-26d7df2ef836",
+    "preguntaId": "63af230f-9e0c-46c2-b8e4-3b4f66928b58",
+    "texto": "Leonardo da Vinci",
+    "correcta": false
+  },
+  {
+    "id": "48371568-92f6-4531-b105-d6fe50f86632",
+    "preguntaId": "8c768f89-5495-4e2e-bb3b-c00bd224040c",
+    "texto": "Vincent van Gogh",
+    "correcta": true
+  },
+  {
+    "id": "6ae65824-b702-408f-8aa8-8710dd08a752",
+    "preguntaId": "8c768f89-5495-4e2e-bb3b-c00bd224040c",
+    "texto": "Pablo Picasso",
+    "correcta": false
+  },
+  {
+    "id": "b9593880-ee3a-4863-b773-e85710f96a91",
+    "preguntaId": "8c768f89-5495-4e2e-bb3b-c00bd224040c",
+    "texto": "Salvador Dalí",
+    "correcta": false
+  },
+  {
+    "id": "da6e23b7-7604-439e-a548-e7cb482e05cd",
+    "preguntaId": "10a86f99-79bf-4f20-b3aa-2302cdd2a61d",
+    "texto": "Surrealismo",
+    "correcta": true
+  },
+  {
+    "id": "497baa84-cd9c-45de-bcf5-08e0ff832218",
+    "preguntaId": "10a86f99-79bf-4f20-b3aa-2302cdd2a61d",
+    "texto": "Impresionismo",
+    "correcta": false
+  },
+  {
+    "id": "e27f2525-9e42-4d9d-8b35-132a073d225e",
+    "preguntaId": "10a86f99-79bf-4f20-b3aa-2302cdd2a61d",
+    "texto": "Cubismo",
+    "correcta": false
+  },
+  {
+    "id": "0a42c194-164a-43df-a0bf-dc45d76291bf",
+    "preguntaId": "c2bb28d9-c550-4086-a6b4-6e3e59c67f6f",
+    "texto": "París",
+    "correcta": true
+  },
+  {
+    "id": "ebf73aec-cb80-444a-9728-dc27a51c77f3",
+    "preguntaId": "c2bb28d9-c550-4086-a6b4-6e3e59c67f6f",
+    "texto": "Roma",
+    "correcta": false
+  },
+  {
+    "id": "15ec9e5c-51e6-48d8-a82b-becda664b370",
+    "preguntaId": "c2bb28d9-c550-4086-a6b4-6e3e59c67f6f",
+    "texto": "Madrid",
+    "correcta": false
+  },
+  {
+    "id": "436aeac9-caec-4c4c-b5ee-faf64d7fa7b0",
+    "preguntaId": "53fdf2c7-f3c2-488b-a66b-f726396631bc",
+    "texto": "Miguel Ángel",
+    "correcta": true
+  },
+  {
+    "id": "164c5a35-0959-441a-b8d7-e056163f9b13",
+    "preguntaId": "53fdf2c7-f3c2-488b-a66b-f726396631bc",
+    "texto": "Donatello",
+    "correcta": false
+  },
+  {
+    "id": "60c782a7-d446-4c9d-b7c0-69ceba8824d8",
+    "preguntaId": "53fdf2c7-f3c2-488b-a66b-f726396631bc",
+    "texto": "Bernini",
+    "correcta": false
+  },
+  {
+    "id": "26fc25d5-297c-431f-8cc5-a890addf8ed7",
+    "preguntaId": "584ac864-f35f-4acd-a050-28ef1e7ffeb5",
+    "texto": "Frida Kahlo",
+    "correcta": true
+  },
+  {
+    "id": "8786a576-ebd7-49c1-bb10-101c92c7f319",
+    "preguntaId": "584ac864-f35f-4acd-a050-28ef1e7ffeb5",
+    "texto": "Diego Rivera",
+    "correcta": false
+  },
+  {
+    "id": "9ea44bcf-21f7-474c-bbb7-59272e0357f6",
+    "preguntaId": "584ac864-f35f-4acd-a050-28ef1e7ffeb5",
+    "texto": "José Clemente Orozco",
+    "correcta": false
+  },
+  {
+    "id": "58ce2e9f-3863-40be-997e-24987256aabc",
+    "preguntaId": "ba4e71f5-f563-4332-a0fe-6e12ef82aae8",
+    "texto": "Puntillismo",
+    "correcta": true
+  },
+  {
+    "id": "8289c78c-3ece-4be8-8d39-dee1ab73d20e",
+    "preguntaId": "ba4e71f5-f563-4332-a0fe-6e12ef82aae8",
+    "texto": "Claroscuro",
+    "correcta": false
+  },
+  {
+    "id": "ac5efcc1-376c-46a0-9049-298626dc894f",
+    "preguntaId": "ba4e71f5-f563-4332-a0fe-6e12ef82aae8",
+    "texto": "Fresco",
+    "correcta": false
+  },
+  {
+    "id": "531eec5f-bdd5-41e4-aa76-9e1c9452bcea",
+    "preguntaId": "ed5bcb98-16cf-47a2-9f2c-425460b254ca",
+    "texto": "Auguste Rodin",
+    "correcta": true
+  },
+  {
+    "id": "cd19a804-cd81-4f5b-9cbc-5859a0170727",
+    "preguntaId": "ed5bcb98-16cf-47a2-9f2c-425460b254ca",
+    "texto": "Constantin Brâncuși",
+    "correcta": false
+  },
+  {
+    "id": "4209f58a-f90f-4cd2-b467-a49ad9e7ac23",
+    "preguntaId": "ed5bcb98-16cf-47a2-9f2c-425460b254ca",
+    "texto": "Henry Moore",
+    "correcta": false
+  },
+  {
+    "id": "a2a81575-cfca-44bd-bcd0-5f239bc7f099",
+    "preguntaId": "db651645-3cfd-4b59-b393-23f43f522927",
+    "texto": "Frank Lloyd Wright",
+    "correcta": true
+  },
+  {
+    "id": "5ac6a11a-3a07-460a-a195-a0c51630f0e4",
+    "preguntaId": "db651645-3cfd-4b59-b393-23f43f522927",
+    "texto": "Le Corbusier",
+    "correcta": false
+  },
+  {
+    "id": "fc736663-519c-4560-8442-903133e59cd3",
+    "preguntaId": "db651645-3cfd-4b59-b393-23f43f522927",
+    "texto": "Mies van der Rohe",
+    "correcta": false
+  },
+  {
+    "id": "be8cc085-30bb-4c50-9649-7ddce5ac780b",
+    "preguntaId": "c347b604-1c8b-4bcc-8efe-19d532777995",
+    "texto": "El Bosco (Jerónimo Bosch)",
+    "correcta": true
+  },
+  {
+    "id": "cb8ce4bd-39f5-4f6c-8d47-c7e007b56fc9",
+    "preguntaId": "c347b604-1c8b-4bcc-8efe-19d532777995",
+    "texto": "Vermeer",
+    "correcta": false
+  },
+  {
+    "id": "2ba34d08-016e-4c34-abd1-8bebc8600bed",
+    "preguntaId": "c347b604-1c8b-4bcc-8efe-19d532777995",
+    "texto": "Rembrandt",
+    "correcta": false
   }
 ]
