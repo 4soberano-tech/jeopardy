@@ -10,7 +10,7 @@ Aplicación web Full-Stack de un juego tipo Jeopardy con panel de administració
 - **Front-end:** HTML5, CSS3, JavaScript (Vanilla)
 - **Deploy:** Render
 
-## ✨ Características
+##  Características
 
 - Registro e inicio de sesión de usuarios
 - Panel de administración para gestionar categorías, preguntas y usuarios
@@ -18,19 +18,19 @@ Aplicación web Full-Stack de un juego tipo Jeopardy con panel de administració
 - Historial de partidas
 - Diseño responsivo
 
-## 🚀 Cómo usar
+##  Cómo usar
 
 1. Entra a la app en Render
 2. Regístrate con tu correo y contraseña
 3. Inicia sesión
 4. Selecciona categorías y comienza a jugar
 
-## 👨‍💻 Autor
+##  Autor
 
 Natalia Del Carmen Ramírez Valdivia
 Valentina Alejandra Delgado Soberano
 Fabrizio Rodríguez
 
-## 📅 Fecha
+## Fecha
 
 Diciembre 2026
