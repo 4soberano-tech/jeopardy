@@ -363,3 +363,26 @@ body:has(.auth-tabs a:target) > :not(.auth-overlay) { interactivity: inert; }
     padding: 1rem;
   }
 }
+
+/* Contenedor que centra y da margen lateral al header/footer en 404.html */
+.page-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+}
+.error-hero {
+    text-align: center;
+    padding-block: clamp(3rem, 10vw, 7rem);
+}
+.error-card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+.error-code {
+    color: var(--color-amarillo);
+    font-size: clamp(6rem, 20vw, 10rem);
+    margin: 0;
+    line-height: 1;
+}

@@ -318,64 +318,111 @@ async function loadPreguntas() {
     }
 }
 
+// Variables globales para el paginado de usuarios
+let allUsers = [];
+let currentPageUsers = 1;
+const itemsPerPage = 5; // Muestra 5 usuarios por página
+
 async function loadUsuarios() {
     try {
-        const response = await fetchSeguro(`${API_URL}admin/users`, {
-            method: 'GET'
-        });
-        if (!response.ok) throw new Error('Error al cargar usuarios');
+        const response = await fetchSeguro(`${API_URL}admin/users`, { method: 'GET' });
+        if (!response.ok) throw new Error('Error al cargar');
 
-        const usuarios = await response.json();
-        const container = document.getElementById('usuarios-list');
-        container.innerHTML = '';
-
-        const userRaw = localStorage.getItem('user');
-        const myId = userRaw ? (JSON.parse(userRaw).id || JSON.parse(userRaw)._id) : null;
-
-        const table = document.createElement('table');
-        table.className = 'table table-dark';
-        table.innerHTML = `
-            <thead>
-                <tr>
-                    <th>Nombre</th>
-                    <th>Apellido</th>
-                    <th>Correo</th>
-                    <th>Rol</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        `;
-
-        const tbody = table.querySelector('tbody');
-        
-        usuarios.forEach(u => {
-            const uId = u._id || u.id;
-            const esYo = uId === myId;
-            const esAdmin = u.role === 'admin';
-
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td>${u.nombre}</td>
-                <td>${u.apellido}</td>
-                <td>${u.email}</td>
-                <td>${u.role}</td>
-                <td>
-                    ${ (esYo || esAdmin) 
-                        ? '<span class="text-warning">Protegido</span>' 
-                        : `<button class="btn btn-sm btn-outline-danger" onclick="eliminarUsuario('${uId}')">Eliminar</button>` 
-                    }
-                </td>
-            `;
-            tbody.appendChild(tr);
-        });
-
-        container.appendChild(table);
+        allUsers = await response.json(); // Guardamos todos los usuarios en memoria
+        currentPageUsers = 1; // Reiniciamos a la página 1
+        renderUsersTable();   // Pintamos la primera página
     } catch (error) {
         console.error(error);
         document.getElementById('usuarios-list').innerHTML = '<p class="text-danger">Error al cargar usuarios</p>';
     }
 }
+
+// Función para pintar solo la página actual
+function renderUsersTable() {
+    const container = document.getElementById('usuarios-list');
+    container.innerHTML = '';
+
+    const userRaw = localStorage.getItem('user');
+    const myId = userRaw ? (JSON.parse(userRaw).id || JSON.parse(userRaw)._id) : null;
+
+    // Calcular qué usuarios mostrar según la página actual
+    const startIndex = (currentPageUsers - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const usersToShow = allUsers.slice(startIndex, endIndex);
+
+    const table = document.createElement('table');
+    table.className = 'table table-dark';
+    table.innerHTML = `
+        <thead><tr><th>Nombre</th><th>Apellido</th><th>Correo</th><th>Rol</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+    `;
+    const tbody = table.querySelector('tbody');
+
+    usersToShow.forEach(u => {
+        const uId = u._id || u.id;
+        const esYo = uId === myId;
+        const esAdmin = u.role === 'admin';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${u.nombre}</td><td>${u.apellido}</td><td>${u.email}</td><td>${u.role}</td>
+            <td>${(esYo || esAdmin) ? '<span class="text-warning">Protegido</span>' : `<button class="btn btn-sm btn-outline-danger" onclick="eliminarUsuario('${uId}')">Eliminar</button>`}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    container.appendChild(table);
+    renderPaginationControls(container, allUsers.length, 'users');
+}
+
+// Función genérica para dibujar los botones de paginado
+function renderPaginationControls(container, totalItems, type) {
+    const totalPages = Math.ceil(totalItems / itemsPerPage);
+    if (totalPages <= 1) return; // No mostrar si solo hay 1 página
+
+    const nav = document.createElement('nav');
+    nav.className = 'mt-3';
+    let html = '<ul class="pagination justify-content-center">';
+    
+    // Botón Anterior
+    html += `<li class="page-item ${currentPageUsers === 1 ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="changePage('${type}', -1)">Anterior</a>
+             </li>`;
+    
+    // Números
+    for (let i = 1; i <= totalPages; i++) {
+        html += `<li class="page-item ${i === currentPageUsers ? 'active' : ''}">
+                    <a class="page-link" href="#" onclick="goToPage('${type}', ${i})">${i}</a>
+                 </li>`;
+    }
+
+    // Botón Siguiente
+    html += `<li class="page-item ${currentPageUsers === totalPages ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="changePage('${type}', 1)">Siguiente</a>
+             </li>`;
+    
+    html += '</ul>';
+    nav.innerHTML = html;
+    container.appendChild(nav);
+}
+
+// Funciones para cambiar de página
+window.changePage = function(type, delta) {
+    if (type === 'users') {
+        const totalPages = Math.ceil(allUsers.length / itemsPerPage);
+        const newPage = currentPageUsers + delta;
+        if (newPage >= 1 && newPage <= totalPages) {
+            currentPageUsers = newPage;
+            renderUsersTable();
+        }
+    }
+};
+
+window.goToPage = function(type, page) {
+    if (type === 'users') {
+        currentPageUsers = page;
+        renderUsersTable();
+    }
+};
 
 // Cargar categorías en select
 async function loadCategoriasSelect() {
