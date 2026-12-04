@@ -1,7 +1,5 @@
 "use strict";
 
-const API_URL = window.location.origin + '/';
-
 // Cargar las primeras 3 categorías de la base de datos para la vista previa
 async function loadBoardPreview() {
     const container = document.getElementById('board-preview');

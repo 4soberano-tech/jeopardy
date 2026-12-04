@@ -1,6 +1,5 @@
 "use strict";
 
-const API_URL = window.location.origin + '/';
 let currentBoardData = [];
 let currentQuestionId = null;
 let currentPoints = 0;
