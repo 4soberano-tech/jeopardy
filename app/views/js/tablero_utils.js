@@ -180,7 +180,9 @@ window.closeQuestionModal = function() {
 
 // Enviar la respuesta al backend
 window.submitAnswer = async function(forced = false) {
-    const userAnswer = document.getElementById('userAnswerInput').value.trim();
+    // Case-insensitive: todo a minúsculas antes de enviar, como pide Valentina.
+    // El backend también normaliza (minúsculas + sin acentos), esto es doble seguro.
+    const userAnswer = document.getElementById('userAnswerInput').value.trim().toLowerCase();
     
     // Si no es forzado, validar que no esté vacío
     if (!forced && !userAnswer) {

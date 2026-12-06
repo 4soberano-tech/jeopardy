@@ -159,10 +159,11 @@ async function markQuestionAsRevealed(questionId) {
 
 // Función auxiliar para quitar acentos y pasar a minúsculas
 function normalizarTexto(texto) {
-    return texto
+    return String(texto)
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "") // Quita acentos
+        .replace(/\s+/g, " ") // Colapsa espacios múltiples
         .trim();
 }
 
